@@ -13,7 +13,7 @@ relacionados: [../README.md, ../../specs/000-visao-mvp.md, ../regras-de-negocio.
 
 Um arquivo por caso (UC-NN). Lista aprovada em 2026-11-24, a partir da [spec 000](../../specs/000-visao-mvp.md);
 os 8 primeiros casos foram aprovados pelo dono em 2026-11-24, ainda com perguntas em aberto em cada um;
-o UC-09 foi acrescentado em 2026-12-06, a aprovar.
+os UC-09 e UC-10 foram acrescentados em 2026-12-06, a aprovar.
 
 | Arquivo | Objetivo | Ator | Status |
 |---|---|---|---|
@@ -27,5 +27,6 @@ o UC-09 foi acrescentado em 2026-12-06, a aprovar.
 | [UC-07-exportar-respostas.md](UC-07-exportar-respostas.md) | exportar respostas | Pesquisador | rascunho |
 | [UC-08-encerrar-pesquisa.md](UC-08-encerrar-pesquisa.md) | encerrar pesquisa | Pesquisador | rascunho |
 | [UC-09-criar-nova-versao.md](UC-09-criar-nova-versao.md) | criar nova versão da pesquisa | Pesquisador | rascunho |
+| [UC-10-pausar-e-retomar.md](UC-10-pausar-e-retomar.md) | pausar e retomar a coleta de uma pesquisa | Pesquisador | rascunho |
 
 **Mantida por:** `/casos-de-uso`

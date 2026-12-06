@@ -31,12 +31,14 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **E3 (passo 1).** A versão já está encerrada → a publicação é recusada; para voltar a coletar, o Pesquisador cria uma nova versão (UC-09, RN-11).
 - **E4 (passo 1).** A pesquisa é de outro Pesquisador → acesso negado (RN-02).
 - **E5 (passo 3).** A plataforma falha ao publicar → a pesquisa continua não publicada, o Pesquisador é informado e pode tentar de novo. *(proposta minha)*
+- **E6 (passo 1).** A versão está pausada → a publicação é recusada; para voltar a coletar, o Pesquisador a retoma (UC-10, RN-17).
 
 ## Regras de negócio envolvidas
 - RN-02 — Acesso só às próprias pesquisas (E4)
 - RN-06 — Só pesquisa publicada recebe respostas (passo 3)
 - RN-07 — Pesquisa sem seção não se publica (passo 2 e E1)
 - RN-11 — Editar uma pesquisa publicada gera nova versão (3a)
+- RN-17 — Pausar e retomar uma versão publicada (E6)
 
 ## Inclui / estende
 - Nenhum.
@@ -44,4 +46,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Perguntas em aberto
 - [x] **E2:** recusa com aviso e mostra o link existente (decidido em 2026-12-06).
 - [x] **E3:** a mesma versão não se reabre; cria-se uma nova a partir dela (UC-09, RN-11).
-- [ ] O Pesquisador pode despublicar sem encerrar?
+- [x] Despublicar sem encerrar: não se despublica; pausa-se e retoma-se (UC-10, RN-17) ou encerra-se (UC-08).

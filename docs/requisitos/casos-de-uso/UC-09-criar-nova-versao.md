@@ -12,7 +12,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **Outros atores:** nenhum
 - **Objetivo:** mudar uma pesquisa publicada sem perder as respostas já coletadas.
 - **Origem:** resposta do dono em 2026-12-06 (novas versões); RN-10, RN-11
-- **Pré-condições:** o Pesquisador entrou (UC-02) e tem uma pesquisa com uma versão publicada (UC-04) ou encerrada (UC-08).
+- **Pré-condições:** o Pesquisador entrou (UC-02) e tem uma pesquisa com uma versão publicada (UC-04), pausada (UC-10) ou encerrada (UC-08).
 - **Pós-condições (sucesso):** existe uma nova versão da pesquisa, ainda não publicada e editável, que começou como cópia da versão anterior. A versão anterior e as suas respostas ficam como estavam (RN-10, RN-11).
 - **Pós-condições (falha):** nenhuma versão nova é criada e a pesquisa continua como estava.
 
