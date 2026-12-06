@@ -11,7 +11,7 @@ relacionados: [../specs/000-visao-mvp.md, ../requisitos/regras-de-negocio.md, ..
 
 ## Onde estamos
 Fase 4 (produto e requisitos), ainda sem código. Branch `docs/perguntas-em-aberto-fase-4`, com o PR #32 aberto
-para a `develop`; os 18 commits desde o PR #30 (`de53a99`) estão enviados. A árvore está limpa.
+para a `develop`; os 21 commits desde o PR #30 (`de53a99`) estão enviados (incluindo `a408dbe`, `50185fc` e a correção da terceira revisão). A árvore está limpa.
 
 ## Feito
 - Versionamento da pesquisa: RN-10 a RN-12, glossário "Versão da pesquisa", UC-09 e critérios na spec (`1ab001f`, `31b7375`, `6893132`, `9a9f0d8`).
@@ -22,18 +22,19 @@ para a `develop`; os 18 commits desde o PR #30 (`de53a99`) estão enviados. A á
 - Spec 000 aponta para o catálogo em vez de listar as RN (`3730790`).
 - Glossário: conta, resposta e valor; "participante" proibido no produto (`1f6b0fb`).
 - Últimas perguntas de regras: limites e neutralização de CSV (`600c854`).
-- Matriz de rastreabilidade: 45 critérios de aceite, todos "Sem teste" por não haver código nem plano (`d59f71a`).
+- Matriz de rastreabilidade: 46 critérios de aceite, todos "Sem teste" por não haver código nem plano (`d59f71a`).
 - 7 critérios novos na spec 000 (sair da conta e sessão, reordenar, pausar inválido, encerrar, exportar a qualquer momento) (`182184e`); depois, o RF-02 CA-8 (excluir rascunho).
 - Revisão (`/revisar`): termos, datas e referências corrigidos (`ed5d4b7`); e-mails, limite de reenvio, CSV com tabulação e retorno de carro, marcador do navegador numa lista à parte e UC-11 (excluir rascunho) decididos (`c3b0d4d`).
 - Segunda revisão: 11 achados 🟡; todos tratados: texto corrigido e decisões do dono (limite da RN-05 por pesquisa, listas só com o dia, UC-01 E7 e RF-01 CA-9 do limite de reenvio, RN-25 de texto simples com RF-02 CA-9 a CA-11, spec com as mudanças aprovadas).
+- Terceira revisão: 6 achados 🟡 tratados (UC-08 com a RN-22, definição de Conta, limite de reenvio para todo e-mail existente, RN-25 estendida ao texto do Respondente com definição de link e RF-04 CA-8). O dono dispensou uma nova rodada de `/revisar` antes do merge, em 2026-12-06.
+- Vídeo para o respondente assistir: fora do MVP (spec, "Fora de escopo", e roadmap); o Pesquisador o compartilha por fora.
 
 ## Em andamento
 Nada pela metade. As edições de docs estão todas commitadas.
 
 ## Próximo passo
-Rodar `/revisar` de novo e, se não houver 🔴/🟡, com CI verde e a ordem
-do dono no chat, fazer o merge (CLAUDE.md §6). Depois, escrever `requisitos-nao-funcionais.md` (depende de metas
-que precisam da stack: vale decidir a stack antes, em ADR). Os CT (`/casos-de-teste`) nascem só depois do plano de cada feature.
+O PR #32 foi mergeado com CI verde e a ordem do dono no chat (CLAUDE.md §6). Depois, escrever
+`requisitos-nao-funcionais.md` (depende de metas que precisam da stack: vale decidir a stack antes, em ADR). Os CT (`/casos-de-teste`) nascem só depois do plano de cada feature.
 
 ## Decisões
 - Sem ADR novo. Decisões do dono, todas em 2026-12-06 e registradas nas RN:

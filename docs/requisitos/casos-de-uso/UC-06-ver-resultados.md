@@ -19,7 +19,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Fluxo principal
 1. O Pesquisador escolhe uma das suas pesquisas e uma versão dela e pede os resultados.
 2. A plataforma calcula, para cada seção, o resultado pelo método da seção (RN-03).
-3. A plataforma mostra o resultado de cada seção da versão escolhida, separado dos das outras, e quantas respostas o calculam (RN-12, RN-23).
+3. A plataforma mostra o resultado de cada seção da versão escolhida, separado dos das outras, e quantas respostas o calculam (RN-12, RN-23); os textos livres dos Respondentes aparecem como texto simples (RN-25).
 
 ## Fluxos alternativos
 - **1a.** O Pesquisador pede a visão combinada → para cada seção idêntica entre versões, a plataforma junta as respostas das versões; seções alteradas ficam só por versão (RN-12).
@@ -38,6 +38,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-12 — Resultado por versão, com visão combinada só de seções iguais (passo 3 e 1a)
 - RN-22 — Resultados e exportação a qualquer momento (1b)
 - RN-23 — O resultado mostra quantas respostas o calculam (passo 3, E1 e E5)
+- RN-25 — Texto digitado é texto simples (passo 3)
 
 ## Inclui / estende
 - Nenhum.

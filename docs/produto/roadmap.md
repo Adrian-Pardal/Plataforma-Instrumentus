@@ -2,7 +2,7 @@
 titulo: Roadmap
 proposito: Listar as features do MVP em ordem, com o que depende de quê e o status
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /planejar
 relacionados: [../specs/000-visao-mvp.md, ../metodos/README.md, visao.md]
 ---
@@ -24,6 +24,6 @@ A divisão e a ordem são **propostas** e aguardam o ok do dono. Os números das
 | 8 | Exportar respostas | RF-07 | 4 | sem spec |
 | 9 | Validação com pesquisa real (critério de pronto b) | — | 1 a 8 | sem spec |
 
-**Depois do MVP:** os 23 métodos das etapas 2 a 5; modos de modelo travado e editável.
+**Depois do MVP:** os 23 métodos das etapas 2 a 5; modos de modelo travado e editável; vídeo ou outra mídia para o respondente assistir dentro da pesquisa (exige decisão de stack, armazenamento e uma exceção à RN-25).
 
 **Bloqueio conhecido:** a feature 2 depende de o dono conferir a licença dos itens do TFA; os itens serão traduzidos como tradução não validada (RN-08).

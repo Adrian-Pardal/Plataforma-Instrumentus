@@ -101,10 +101,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-09 — Só entra na conta quem confirmou o e-mail
-- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14). Os pedidos de novo link e os cadastros repetidos de conta não confirmada dividem o mesmo limite: 1 por minuto e 5 por hora por e-mail digitado, tenha conta ou não.
+- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14). Os pedidos de novo link e todo cadastro com e-mail já existente (conta confirmada ou não) dividem o mesmo limite: 1 por minuto e 5 por hora por e-mail digitado, tenha conta ou não. Acima do limite a resposta é neutra e nenhum e-mail é enviado.
 - **Motivo:** garantir que o e-mail pertence a quem se cadastrou, já que ele identifica o dono das pesquisas (RN-02).
 - **Valem:** o pesquisador abre o link em até 24 horas e depois entra com e-mail e senha; pede novo link e recebe outro, e o antigo deixa de valer.
-- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído; mais de 5 pedidos de novo link ou cadastros repetidos em uma hora.
+- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído; mais de 5 pedidos de novo link ou cadastros com e-mail existente em uma hora.
 - **Exceções:** nenhuma decidida. Limitação conhecida: o limite é por e-mail digitado; quem varre muitos e-mails ou pede novos links para a vítima pode abusar do envio (ver pergunta em aberto).
 - **Origem:** resposta do dono em 2026-11-24 (cadastro)
 - **Aplicada em:** a preencher na implementação
@@ -156,7 +156,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-14 — A plataforma não revela quem tem conta
-- **Enunciado:** nenhuma tela revela se um e-mail tem conta: o login errado, o login de conta não confirmada, o cadastro com e-mail já existente, o pedido de novo link de confirmação e o bloqueio por tentativas (RN-15) recebem resposta neutra. O aviso real do cadastro com e-mail já existente vai por e-mail; o bloqueio por tentativas não envia e-mail.
+- **Enunciado:** nenhuma tela revela se um e-mail tem conta: o login errado, o login de conta não confirmada, o cadastro com e-mail já existente, o pedido de novo link de confirmação, o limite de reenvio (RN-09) e o bloqueio por tentativas (RN-15) recebem resposta neutra. O aviso real do cadastro com e-mail já existente vai por e-mail; o bloqueio por tentativas não envia e-mail.
 - **Motivo:** impedir que alguém descubra quem tem conta (RF-01 CA-2).
 - **Valem:** "se o e-mail for válido, enviamos instruções" no cadastro com e-mail existente; a mesma mensagem de login errado para e-mail sem conta, senha errada e conta não confirmada.
 - **Não valem:** "e-mail já cadastrado" ou "confirme o seu e-mail" na tela; uma mensagem de bloqueio que só aparece para e-mails com conta.
@@ -276,11 +276,11 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Testes:** a preencher
 - **Status:** Vigente
 
-### RN-25 — Texto do Pesquisador é texto simples
-- **Enunciado:** todo texto que o Pesquisador escreve e que o Respondente vê (título, descrição, campos adaptáveis e mensagem final) é texto simples, sem links, e é mostrado sempre como texto, nunca como HTML ou código.
-- **Motivo:** impedir link malicioso e código que rode no navegador de quem responde, numa tela de confiança.
-- **Valem:** um título com `<b>` que aparece literalmente na tela; texto sem links.
-- **Não valem:** link em qualquer desses campos; marcação interpretada pelo navegador.
+### RN-25 — Texto digitado é texto simples
+- **Enunciado:** todo texto que o Pesquisador escreve e que o Respondente vê (título, descrição, campos adaptáveis e mensagem final) é texto simples, sem links, e é mostrado sempre como texto, nunca como HTML ou código. O texto livre que o Respondente digita (RN-20) também é mostrado ao Pesquisador sempre como texto, nunca como HTML ou código; esse texto não é filtrado por links. Link é qualquer texto com `://`, que comece com `www.` ou com `javascript:`, `data:` ou `mailto:`; domínio solto (como "exemplo.com") não é tratado como link nesta versão.
+- **Motivo:** impedir link malicioso e código que rode no navegador de quem responde, numa tela de confiança, e no do Pesquisador, que está dentro da conta.
+- **Valem:** um título com `<b>` que aparece literalmente na tela; texto sem links; um texto livre do Respondente com `<script>` que aparece como está escrito nos resultados.
+- **Não valem:** link em qualquer campo do Pesquisador; marcação do Pesquisador ou do Respondente interpretada pelo navegador.
 - **Exceções:** nenhuma decidida.
 - **Origem:** revisão de 2026-12-06 e resposta do dono na mesma data
 - **Aplicada em:** a preencher na implementação
@@ -309,6 +309,6 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [x] **RN-09:** decidido em 2026-12-06: o cadastro repetido divide o limite do pedido de novo link (ver RN-09).
 - [x] **RN-05:** decidido em 2026-12-06: o marcador fica numa lista à parte, nunca ligado à resposta nem exportado (ver RN-05).
 - [x] **RN-05:** decidido em 2026-12-06: o limite vale por pesquisa, em qualquer versão; as listas guardam só o dia (ver RN-05).
-- [x] **RN-25:** decidido em 2026-12-06: todo texto do Pesquisador é simples, sem links e mostrado escapado (ver RN-25).
+- [x] **RN-25:** decidido em 2026-12-06: todo texto do Pesquisador é simples, sem links e mostrado escapado; o texto livre do Respondente também é mostrado só como texto; link é `://`, `www.`, `javascript:`, `data:` ou `mailto:` (ver RN-25).
 - [ ] **RN-15:** vale limitar também por origem da tentativa e do envio de e-mail (RN-09, RN-15), para impedir abuso e o bloqueio da conta de outra pessoa, sem guardar IP (RN-05)? Decidir com a stack, em ADR.
 - [x] **Termos:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver [glossário](../produto/glossario.md)).

@@ -13,7 +13,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **Objetivo:** parar de receber respostas numa pesquisa publicada.
 - **Origem:** [spec 000](../../specs/000-visao-mvp.md), RF-04 (encerramento) e RF-03 CA-2
 - **Pré-condições:** o Pesquisador entrou (UC-02) e tem uma pesquisa sua publicada (UC-04) ou pausada (UC-10).
-- **Pós-condições (sucesso):** a pesquisa está encerrada e não aceita novas respostas (RN-06).
+- **Pós-condições (sucesso):** a pesquisa está encerrada e não aceita novas respostas (RN-06). Os resultados (UC-06) e a exportação (UC-07) continuam disponíveis (RN-22).
 - **Pós-condições (falha):** a pesquisa continua como estava.
 
 ## Fluxo principal
@@ -36,6 +36,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-06 — Só pesquisa publicada recebe respostas (passo 3)
 - RN-11 — Editar uma pesquisa publicada gera nova versão (3a)
 - RN-17 — Pausar e retomar uma versão publicada (passo 2)
+- RN-22 — Resultados e exportação a qualquer momento (pós-condição)
 
 ## Inclui / estende
 - Nenhum.

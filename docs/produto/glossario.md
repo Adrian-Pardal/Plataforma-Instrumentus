@@ -20,7 +20,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** [ficha do TFA](../metodos/tfa.md); CLAUDE.md §1
 
 ### Conta
-- **Definição:** o cadastro de um Pesquisador na plataforma, com e-mail confirmado e senha; é dona das suas pesquisas. O Respondente não tem conta.
+- **Definição:** o cadastro de um Pesquisador na plataforma, com e-mail e senha; existe desde o cadastro e só dá entrada depois de o e-mail ser confirmado (RN-09); é dona das suas pesquisas. O Respondente não tem conta.
 - **Exemplo:** a conta que o Pesquisador cria no UC-01 e usa para entrar no UC-02.
 - **Sinônimos proibidos:** perfil, usuário
 - **Nome no código:** `Account` (a confirmar)

@@ -51,7 +51,7 @@ O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha
 - **CA-6 (abuso)** — Dado 5 tentativas erradas seguidas com o mesmo e-mail, Quando tenta entrar de novo, Então a entrada fica bloqueada por 15 minutos, tenha o e-mail conta ou não (RN-15).
 - **CA-7 (sucesso)** — Dado um pesquisador dentro da plataforma, Quando pede para sair, Então a sessão termina e ele precisa entrar de novo (RN-16).
 - **CA-8 (erro)** — Dado um pesquisador sem usar a plataforma por mais de 7 dias, Quando volta, Então precisa entrar de novo (RN-16).
-- **CA-9 (abuso)** — Dado mais de 1 pedido de novo link ou cadastro repetido por minuto, ou mais de 5 por hora, com o mesmo e-mail, Quando a pessoa insiste, Então a tela responde de forma neutra e nenhum e-mail é enviado (RN-09, RN-14).
+- **CA-9 (abuso)** — Dado mais de 1 pedido de novo link ou cadastro com e-mail já existente por minuto, ou mais de 5 por hora, com o mesmo e-mail, Quando a pessoa insiste, Então a tela responde de forma neutra e nenhum e-mail é enviado (RN-09, RN-14).
 
 ### RF-02 — Montar pesquisa por modelos
 O pesquisador cria uma pesquisa com seções; cada seção parte de um modelo padrão do método e aceita só as adaptações
@@ -95,6 +95,7 @@ O pesquisador vê, por versão e por seção, o resultado calculado conforme o m
 - **CA-5 (sucesso)** — Dado uma versão com a coleta em andamento, Quando o pesquisador abre os resultados, Então vê o resultado parcial de cada seção com "baseado em N respostas" (RN-22, RN-23).
 - **CA-6 (sucesso)** — Dado uma versão publicada ou pausada, Quando o pesquisador a encerra, Então ela deixa de aceitar respostas e os resultados e a exportação continuam disponíveis (RN-06, RN-22).
 - **CA-7 (erro)** — Dado uma versão em rascunho ou já encerrada, Quando o pesquisador tenta encerrá-la, Então o pedido é recusado com aviso e nada muda.
+- **CA-8 (abuso)** — Dado um texto livre do respondente com marcação HTML ou código, Quando o pesquisador abre os resultados, Então o texto aparece como foi escrito e nada é executado (RN-25).
 
 ### RF-05 — Várias seções por pesquisa
 Uma pesquisa pode combinar métodos diferentes; cada seção calcula pelo seu método, sem misturar escores entre seções.
@@ -150,6 +151,7 @@ Aprovados pelo dono junto com a spec, em 2026-11-24:
 - Respostas ligadas à mesma pessoa (pré e pós, Delphi, 360°); depende da decisão de anonimato.
 - Vários pesquisadores na mesma pesquisa.
 - Outros idiomas além do português.
+- Vídeo ou outra mídia para o respondente assistir dentro da pesquisa (decidido em 2026-12-06); candidatas: link de vídeo de sites permitidos ou vídeo enviado à plataforma. Pelo MVP, o Pesquisador compartilha o vídeo por fora, junto com o link da pesquisa. A RN-25 (texto simples, sem links) vale do jeito que está.
 
 ## Critério de pronto
 O MVP está pronto quando **(a)** os 7 métodos da etapa 1 batem com os testes de referência das fichas e todos os testes

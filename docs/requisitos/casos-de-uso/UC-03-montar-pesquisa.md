@@ -48,7 +48,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-19 — Até 10 seções por versão (5a e E6)
 - RN-20 — Itens obrigatórios, exceto onde o método permitir (passo 4)
 - RN-21 — Mensagem final da pesquisa (passo 1 e E6)
-- RN-25 — Texto do Pesquisador é texto simples (E7)
+- RN-25 — Texto digitado é texto simples (E7)
 
 ## Inclui / estende
 - Nenhum.
