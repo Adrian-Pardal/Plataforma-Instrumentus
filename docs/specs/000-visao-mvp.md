@@ -40,13 +40,15 @@ Nível de visão: cada RF corresponde a uma ou mais features do roadmap. Os crit
 feature.
 
 ### RF-01 — Conta do pesquisador
-O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha; vê só as pesquisas dele.
+O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha; vê só as pesquisas dele e pode sair da conta.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado um pesquisador cadastrado, Quando ele entra, Então vê a lista só das suas pesquisas.
-- **CA-2 (erro)** — Dado uma senha errada, Quando tenta entrar, Então não entra e a mensagem não revela se o e-mail existe.
+- **CA-2 (erro)** — Dado uma senha errada, Quando tenta entrar, Então não entra e a mensagem não revela se o e-mail existe; o mesmo vale para o cadastro com e-mail já existente (RN-14).
 - **CA-3 (abuso)** — Dado a pesquisa de outro pesquisador, Quando alguém tenta abri-la ou alterá-la, Então o acesso é negado.
 - **CA-4 (erro)** — Dado um cadastro com e-mail ainda não confirmado, Quando tenta entrar, Então não entra (RN-09).
+- **CA-5 (erro)** — Dado uma senha com menos de 10 caracteres, Quando o pesquisador se cadastra, Então o cadastro é recusado (RN-13).
+- **CA-6 (abuso)** — Dado 5 tentativas erradas seguidas com o mesmo e-mail, Quando tenta entrar de novo, Então a entrada fica bloqueada por 15 minutos, tenha o e-mail conta ou não (RN-15).
 
 ### RF-02 — Montar pesquisa por modelos
 O pesquisador cria uma pesquisa com seções; cada seção parte de um modelo padrão do método e aceita só as adaptações
@@ -146,7 +148,7 @@ passam, **e (b)** uma pessoa real monta uma pesquisa, publica o link, recebe res
 - [ ] Retenção e exclusão de dados (LGPD); a skill `lgpd` ainda não existe.
 - [x] Cadastro: confirmar o e-mail: decidido em 2026-11-24 (RN-09).
 - [x] Recuperar senha: decidido em 2026-11-24: entra como feature própria do roadmap (1a), logo depois da conta; fora das 7 features do MVP inicial.
-- [ ] Sair da conta: existe? E por quanto tempo o pesquisador continua dentro sem entrar de novo? (UC-02)
+- [x] Sair da conta: decidido em 2026-12-06: existe, e a sessão dura 7 dias de inatividade (RN-16).
 - [x] Editar ou excluir uma pesquisa: decidido em 2026-12-06: antes de publicar pode; versão publicada fica congelada (RN-10); mudar gera nova versão (RN-11); resultado por versão, com visão combinada de seções iguais (RN-12).
 - [ ] Formato da exportação (CSV ou outro) e o que ela inclui.
 - [ ] Metas de desempenho, volume por pesquisa e acessibilidade.

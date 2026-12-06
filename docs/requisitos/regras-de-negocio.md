@@ -101,10 +101,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-09 — Só entra na conta quem confirmou o e-mail
-- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro.
+- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14).
 - **Motivo:** garantir que o e-mail pertence a quem se cadastrou, já que ele identifica o dono das pesquisas (RN-02).
-- **Valem:** o pesquisador abre o link de confirmação e depois entra.
-- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado.
+- **Valem:** o pesquisador abre o link em até 24 horas e depois entra com e-mail e senha; pede novo link e recebe outro, e o antigo deixa de valer.
+- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-11-24 (cadastro)
 - **Aplicada em:** a preencher na implementação
@@ -144,15 +144,60 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Testes:** a preencher
 - **Status:** Vigente
 
+### RN-13 — Senha de no mínimo 10 caracteres
+- **Enunciado:** a senha do cadastro tem no mínimo 10 caracteres, sem exigir símbolo ou letra maiúscula; senhas muito comuns são recusadas.
+- **Motivo:** o tamanho protege mais do que regras de composição e é fácil de explicar.
+- **Valem:** uma senha de 10 ou mais caracteres que não esteja na lista de senhas comuns.
+- **Não valem:** senha com 9 caracteres ou menos; senha da lista de comuns, como "1234567890".
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (regras de senha)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-14 — A plataforma não revela quem tem conta
+- **Enunciado:** nenhuma tela revela se um e-mail tem conta: o login errado, o login de conta não confirmada, o cadastro com e-mail já existente, o pedido de novo link de confirmação e o bloqueio por tentativas (RN-15) recebem resposta neutra. O aviso real vai por e-mail.
+- **Motivo:** impedir que alguém descubra quem tem conta (RF-01 CA-2).
+- **Valem:** "se o e-mail for válido, enviamos instruções" no cadastro com e-mail existente; a mesma mensagem de login errado para e-mail sem conta, senha errada e conta não confirmada.
+- **Não valem:** "e-mail já cadastrado" ou "confirme o seu e-mail" na tela; uma mensagem de bloqueio que só aparece para e-mails com conta.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (e-mail já cadastrado; conta não confirmada)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-15 — Bloqueio temporário após tentativas erradas
+- **Enunciado:** após 5 tentativas de entrar erradas seguidas com o mesmo e-mail, a entrada com esse e-mail espera 15 minutos. A contagem vale para qualquer e-mail digitado, tenha conta ou não, e a mensagem de bloqueio é a mesma nos dois casos (RN-14).
+- **Motivo:** barrar a adivinhação de senha sem revelar quem tem conta.
+- **Valem:** a 6ª tentativa dentro dos 15 minutos é recusada, mesmo com a senha certa; o mesmo bloqueio para um e-mail sem conta.
+- **Não valem:** bloquear sem aviso por tempo indeterminado; bloquear só e-mails que têm conta.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (limite de tentativas; bloqueio neutro)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-16 — Sessão de 7 dias e saída da conta
+- **Enunciado:** o pesquisador continua dentro por até 7 dias de inatividade e pode sair da conta quando quiser.
+- **Motivo:** conforto de uso sem deixar a conta aberta em computador compartilhado.
+- **Valem:** voltar em até 7 dias sem entrar de novo; usar "Sair" e precisar entrar de novo.
+- **Não valem:** continuar dentro depois de 7 dias de inatividade ou depois de sair.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (sair da conta e duração da sessão)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
 ## Perguntas em aberto
 - [x] **RN-01:** decidido em 2026-11-24: o IP também é dado que identifica (ver RN-01).
 - [x] **RN-05:** decidido em 2026-11-24: só um marcador no próprio navegador, sem IP (ver RN-05).
 - [ ] **RN-04:** para cada método, quais campos são adaptáveis? (já está nas perguntas em aberto da spec 000; decidir por método)
 - [ ] **RN-08:** qual é o texto exato do aviso?
 - [ ] **RN-08:** a regra vale para qualquer método traduzido no futuro, ou só para o TFA?
-- [ ] **RN-09:** por quanto tempo o link de confirmação vale?
-- [ ] **RN-09:** como o pesquisador reenvia o link se o e-mail não chegar?
-- [ ] **RN-09:** o que acontece quando o e-mail já está cadastrado?
+- [x] **RN-09:** decidido em 2026-12-06: o link vale 24 horas (ver RN-09).
+- [x] **RN-09:** decidido em 2026-12-06: pede-se novo link pelo e-mail, com resposta neutra (ver RN-09, RN-14).
+- [x] **RN-09:** decidido em 2026-12-06: e-mail já cadastrado recebe resposta neutra; conta não confirmada recebe novo link (ver RN-09, RN-14).
+- [ ] **RN-09:** há limite de pedidos de novo link, para não virar spam?
 - [ ] **RN-10:** um pedido de exclusão de dados de um respondente (LGPD) conflita com o congelamento da versão publicada?
 - [x] **RN-11:** decidido em 2026-12-06: vale criar nova versão a partir de uma versão encerrada (ver RN-11).
 - [x] **RN-11:** decidido em 2026-12-06: um rascunho de nova versão por vez, mesmo enquanto a atual coleta; versões numeradas V1, V2... (ver RN-11).
