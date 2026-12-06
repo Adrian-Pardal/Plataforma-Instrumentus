@@ -10,8 +10,8 @@ relacionados: [../specs/000-visao-mvp.md, ../requisitos/regras-de-negocio.md, ..
 # Handoff — 2026-12-06 (fase 4: perguntas em aberto)
 
 ## Onde estamos
-Fase 4 (produto e requisitos), ainda sem código. Branch `docs/perguntas-em-aberto-fase-4`, sem upstream: os 13
-commits desde o PR #30 (`de53a99`) estão sem push (15 com a rastreabilidade). A árvore está limpa.
+Fase 4 (produto e requisitos), ainda sem código. Branch `docs/perguntas-em-aberto-fase-4`, com o PR #32 aberto
+para a `develop`; os 18 commits desde o PR #30 (`de53a99`) estão enviados. A árvore está limpa.
 
 ## Feito
 - Versionamento da pesquisa: RN-10 a RN-12, glossário "Versão da pesquisa", UC-09 e critérios na spec (`1ab001f`, `31b7375`, `6893132`, `9a9f0d8`).
@@ -22,16 +22,18 @@ commits desde o PR #30 (`de53a99`) estão sem push (15 com a rastreabilidade). A
 - Spec 000 aponta para o catálogo em vez de listar as RN (`3730790`).
 - Glossário: conta, resposta e valor; "participante" proibido no produto (`1f6b0fb`).
 - Últimas perguntas de regras: limites e neutralização de CSV (`600c854`).
-- Matriz de rastreabilidade: 40 critérios de aceite, todos "Sem teste" por não haver código nem plano (`d59f71a`).
-- 7 critérios novos na spec 000 (sair da conta e sessão, reordenar, pausar inválido, encerrar, exportar a qualquer momento) (`182184e`).
+- Matriz de rastreabilidade: 41 critérios de aceite, todos "Sem teste" por não haver código nem plano (`d59f71a`).
+- 7 critérios novos na spec 000 (sair da conta e sessão, reordenar, pausar inválido, encerrar, exportar a qualquer momento) (`182184e`); depois, o RF-02 CA-8 (excluir rascunho).
+- Revisão (`/revisar`): termos, datas e referências corrigidos (`ed5d4b7`); e-mails, limite de reenvio, CSV com tabulação e retorno de carro, marcador do navegador numa lista à parte e UC-11 (excluir rascunho) decididos (`c3b0d4d`).
+- Segunda revisão: 11 achados 🟡; corrigidos os de texto; decisões de produto pendentes (RN-05 por pesquisa ou por versão, datas nas listas de marcador e resposta, UC e CA do limite de reenvio, texto escapado, aprovação da spec).
 
 ## Em andamento
 Nada pela metade. As edições de docs estão todas commitadas.
 
 ## Próximo passo
-Escrever `requisitos-nao-funcionais.md` (depende de metas que precisam da stack: vale decidir a stack antes, em ADR).
-Depois, fazer push, abrir o PR para a `develop` e rodar `/revisar`. Merge só quando o dono pedir, com CI verde
-(CLAUDE.md §6). Os CT (`/casos-de-teste`) nascem só depois do plano de cada feature.
+Decidir os achados 🟡 de produto da segunda revisão, rodar `/revisar` de novo e, só então, com CI verde e a ordem
+do dono no chat, fazer o merge (CLAUDE.md §6). Depois, escrever `requisitos-nao-funcionais.md` (depende de metas
+que precisam da stack: vale decidir a stack antes, em ADR). Os CT (`/casos-de-teste`) nascem só depois do plano de cada feature.
 
 ## Decisões
 - Sem ADR novo. Decisões do dono, todas em 2026-12-06 e registradas nas RN:
@@ -39,6 +41,7 @@ Depois, fazer push, abrir o PR para a `develop` e rodar `/revisar`. Merge só qu
   - Pausar e retomar como estado próprio (RN-17).
   - Itens obrigatórios, exceto onde o método permitir (RN-20); mensagem final em texto simples (RN-21).
   - Resultados e exportação a qualquer momento; CSV de valores brutos, por versão (RN-22 a RN-24).
+  - Excluir rascunho com confirmação; o da V1 de uma pesquisa nunca publicada exclui a pesquisa inteira (UC-11). O bloqueio por tentativas não envia e-mail (RN-14).
 - Valores iniciais (24 h, 10 caracteres, 5 tentativas e 15 min, 7 dias, 10 seções, 1 por minuto e 5 por hora) são recomendações aceitas; a spec de cada feature os confirma.
 
 ## Problemas
@@ -48,6 +51,7 @@ Depois, fazer push, abrir o PR para a `develop` e rodar `/revisar`. Merge só qu
 - Dependem da stack: metas de desempenho, volume e acessibilidade; envio de e-mail vira ADR.
 - Adiadas ou fora do MVP: fluxo de coleta (glossário), anonimato com ligação de respostas, etapa final de entrega (seção 4.2 do guia).
 - UC-01 E4 e E6 seguem como "proposta minha".
+- Perguntas abertas: a próxima versão depois de excluir um rascunho V2 recebe V2 ou V3 (UC-11)? Vale limitar o bloqueio por origem da tentativa (RN-15)?
 - Os UC-04 e UC-08 ainda dizem "pesquisa" em alguns pontos onde cabe "versão"; fica para uma passada de `/glossario conferir`.
 - Nenhum ERR novo e nenhum bloqueio de hook registrado hoje.
 

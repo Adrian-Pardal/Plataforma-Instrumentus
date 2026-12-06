@@ -71,7 +71,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Enunciado:** só uma versão publicada (nem pausada, nem encerrada) aceita respostas.
 - **Motivo:** o pesquisador controla quando a coleta começa e termina.
 - **Valem:** enviar uma resposta a uma pesquisa publicada.
-- **Não valem:** enviar resposta a uma pesquisa ainda não publicada, pausada (RN-17) ou já encerrada; enviar depois de a versão ser pausada ou encerrada, mesmo que o formulário tenha sido aberto antes.
+- **Não valem:** enviar resposta a uma pesquisa ainda não publicada, pausada (RN-17) ou já encerrada; enviar depois de a versão ser pausada ou encerrada, mesmo que a página da pesquisa tenha sido aberta antes.
 - **Exceções:** nenhuma decidida.
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03 CA-2
 - **Aplicada em:** a preencher na implementação

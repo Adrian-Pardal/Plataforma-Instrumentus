@@ -160,7 +160,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** RN-01, RN-24; resposta do dono em 2026-12-06
 
 ### Versão da pesquisa
-- **Definição:** cada edição de uma pesquisa; só a última recebe respostas e uma versão publicada nunca muda (RN-10). Mudar uma pesquisa publicada cria uma nova versão (RN-11). Não confundir com "versão do instrumento", que é a variante de um método.
+- **Definição:** cada edição de uma pesquisa; só uma versão publicada por vez recebe respostas e uma versão publicada nunca muda (RN-10). Mudar uma pesquisa publicada cria uma nova versão (RN-11). Não confundir com "versão do instrumento", que é a variante de um método.
 - **Exemplo:** a V1 da pesquisa com TFA e Likert; ao trocar um item, o Pesquisador cria a V2.
 - **Sinônimos proibidos:** revisão, edição
 - **Nome no código:** `SurveyVersion` (a confirmar)
