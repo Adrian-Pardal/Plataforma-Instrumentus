@@ -68,10 +68,12 @@ identificar, no celular ou no computador.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado uma pesquisa publicada, Quando o respondente envia, Então a resposta é guardada sem dado que o identifique.
-- **CA-2 (erro)** — Dado uma pesquisa não publicada ou encerrada, Quando alguém abre o link, Então não consegue responder.
+- **CA-2 (erro)** — Dado uma pesquisa não publicada, pausada ou encerrada, Quando alguém abre o link, Então não consegue responder.
 - **CA-3 (abuso)** — Dado um navegador que já respondeu, Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
 - **CA-4 (sucesso)** — Dado uma nova versão, Quando o pesquisador a publica, Então a versão anterior é encerrada e o mesmo link passa a mostrar a nova (RN-11).
 - **CA-5 (sucesso)** — Dado uma versão pausada, Quando alguém abre o link, Então vê o aviso de indisponível e não responde; ao retomar, o mesmo link volta a aceitar respostas (RN-17).
+- **CA-6 (erro)** — Dado um item obrigatório em branco, Quando o respondente envia, Então o envio é recusado e a tela indica os itens a corrigir (RN-20).
+- **CA-7 (sucesso)** — Dado um envio concluído, Quando o respondente o conclui, Então vê a mensagem final do pesquisador ou o agradecimento padrão (RN-21).
 
 ### RF-04 — Resultados e encerramento
 O pesquisador vê, por versão e por seção, o resultado calculado conforme o método, e encerra a pesquisa.

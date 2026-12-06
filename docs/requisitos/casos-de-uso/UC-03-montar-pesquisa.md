@@ -17,10 +17,10 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **Pós-condições (falha):** a pesquisa não fica com seção incompleta ou fora das regras do método.
 
 ## Fluxo principal
-1. O Pesquisador cria uma pesquisa nova, informando o título e, se quiser, a descrição (RN-18).
+1. O Pesquisador cria uma pesquisa nova, informando o título e, se quiser, a descrição (RN-18) e a mensagem final (RN-21).
 2. Escolhe o modelo de um método para uma seção.
 3. A plataforma adiciona a seção com os itens e o cálculo do método (RF-02 CA-1).
-4. O Pesquisador adapta os campos que o método permite (RN-04).
+4. O Pesquisador adapta os campos que o método permite, inclusive marcar itens como opcionais onde a ficha permitir (RN-04, RN-20).
 5. O Pesquisador repete os passos 2 a 4 para cada outra seção que quiser, mesmo de métodos diferentes (RN-03).
 6. A plataforma guarda a pesquisa como ainda não publicada.
 
@@ -44,6 +44,8 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-11 — Editar uma pesquisa publicada gera nova versão (E5)
 - RN-18 — Pesquisa tem título e descrição (passo 1 e E6)
 - RN-19 — Até 10 seções por versão (5a e E6)
+- RN-20 — Itens obrigatórios, exceto onde o método permitir (passo 4)
+- RN-21 — Mensagem final da pesquisa (passo 1)
 
 ## Inclui / estende
 - Nenhum.

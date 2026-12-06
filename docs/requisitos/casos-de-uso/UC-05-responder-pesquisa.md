@@ -18,33 +18,37 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 
 ## Fluxo principal
 1. O Respondente abre o link público.
-2. A plataforma confere que a pesquisa está publicada e não encerrada (RN-06) e que aquele navegador ainda não respondeu (RN-05).
+2. A plataforma confere que a pesquisa está publicada, nem pausada nem encerrada (RN-06) e que aquele navegador ainda não respondeu (RN-05).
 3. A plataforma mostra as seções da pesquisa, em celular ou computador.
-4. O Respondente responde os itens de cada seção, sem se identificar.
+4. O Respondente responde os itens obrigatórios de cada seção e, se quiser, os opcionais, sem se identificar (RN-20).
 5. O Respondente envia as respostas.
-6. A plataforma guarda a resposta sem dado que o identifique (RN-01) e informa que o envio foi concluído.
+6. A plataforma guarda a resposta sem dado que o identifique (RN-01) e informa que o envio foi concluído, mostrando a mensagem final da pesquisa (RN-21).
 
 ## Fluxos alternativos
-- Nenhum decidido. "Salvar e continuar depois" não está na spec (ver perguntas em aberto).
+- Não há "salvar e continuar depois": nada é guardado até o envio.
 
 ## Exceções
-- **E1 (passo 2).** A pesquisa não está publicada ou já foi encerrada → o Respondente não consegue responder (RF-03 CA-2, RN-06).
+- **E1 (passo 2).** A versão não está publicada, está pausada ou já foi encerrada → o Respondente não consegue responder; se estiver pausada, vê o aviso de indisponível (RF-03 CA-2, RN-06, RN-17).
 - **E2 (passo 2).** Aquele navegador já respondeu → a plataforma avisa e não conta nova resposta (RF-03 CA-3, RN-05).
 - **E3 (passo 5).** O Respondente envia duas vezes quase ao mesmo tempo → só o primeiro envio conta (RN-05).
-- **E4 (passo 5).** A pesquisa é encerrada enquanto o Respondente responde → **pergunta em aberto**.
-- **E5 (passo 5).** Itens sem resposta ou valor fora da escala → **pergunta em aberto**.
+- **E4 (passo 5).** A versão é pausada ou encerrada enquanto o Respondente responde → o envio é recusado com o aviso correspondente e nada é guardado (RN-06).
+- **E5 (passo 5).** Item obrigatório em branco ou valor fora da escala → o envio é recusado e a tela indica os itens a corrigir (RN-20).
 - **E6 (passo 6).** A plataforma falha ao guardar → nenhuma resposta fica guardada, o Respondente é informado e pode tentar de novo. *(proposta minha)*
 
 ## Regras de negócio envolvidas
 - RN-01 — Resposta anônima (passos 4 e 6)
 - RN-05 — Limite leve de respostas por navegador (passo 2, E2 e E3)
-- RN-06 — Só pesquisa publicada recebe respostas (passo 2 e E1)
+- RN-06 — Só pesquisa publicada recebe respostas (passo 2, E1 e E4)
+- RN-17 — Pausar e retomar uma versão publicada (E1)
+- RN-20 — Itens obrigatórios, exceto onde o método permitir (passo 4 e E5)
+- RN-21 — Mensagem final da pesquisa (passo 6)
 
 ## Inclui / estende
 - Nenhum.
 
 ## Perguntas em aberto
-- [ ] **E4:** o envio feito na hora do encerramento vale ou é recusado?
-- [ ] **E5:** todos os itens são obrigatórios? Pode enviar resposta parcial? (a ficha do Likert fala em mínimo de itens para calcular)
-- [ ] O Respondente pode salvar e continuar depois?
-- [ ] O que o Respondente vê depois de enviar?
+- [x] **E4:** o envio feito depois de pausar ou encerrar é recusado (RN-06).
+- [x] **E5:** todos os itens são obrigatórios, exceto onde o método permitir (RN-20).
+- [x] Salvar e continuar depois: não existe; envia de uma vez (decidido em 2026-12-06).
+- [x] O que o Respondente vê depois de enviar: a mensagem final do Pesquisador ou o agradecimento padrão (RN-21).
+- [ ] **E4:** o Respondente perde o que digitou quando o envio é recusado. Aceitável no MVP, ou a tela deve tentar preservar o preenchimento?

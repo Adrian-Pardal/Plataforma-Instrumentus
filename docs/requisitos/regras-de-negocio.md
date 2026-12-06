@@ -71,7 +71,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Enunciado:** só uma versão publicada (nem pausada, nem encerrada) aceita respostas.
 - **Motivo:** o pesquisador controla quando a coleta começa e termina.
 - **Valem:** enviar uma resposta a uma pesquisa publicada.
-- **Não valem:** enviar resposta a uma pesquisa ainda não publicada, pausada (RN-17) ou já encerrada.
+- **Não valem:** enviar resposta a uma pesquisa ainda não publicada, pausada (RN-17) ou já encerrada; enviar depois de a versão ser pausada ou encerrada, mesmo que o formulário tenha sido aberto antes.
 - **Exceções:** nenhuma decidida.
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03 CA-2
 - **Aplicada em:** a preencher na implementação
@@ -221,10 +221,32 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Testes:** a preencher
 - **Status:** Vigente
 
+### RN-20 — Itens obrigatórios, exceto onde o método permitir
+- **Enunciado:** todo item é obrigatório por padrão: o envio só é aceito com todos os itens respondidos e dentro da escala. O Pesquisador só pode marcar um item como opcional em métodos cuja ficha permita (por exemplo, Perguntas abertas, para sugestões em texto). Itens de instrumentos validados, como TFA e SUS, são sempre obrigatórios.
+- **Motivo:** o resultado não tem lacunas e o cálculo dos instrumentos validados não muda (RN-03, RN-04).
+- **Valem:** item de Perguntas abertas marcado como opcional e deixado em branco.
+- **Não valem:** enviar com um item obrigatório em branco; marcar como opcional um item do TFA.
+- **Exceções:** nenhuma decidida. Enquanto nenhuma ficha permitir, todo item é obrigatório.
+- **Origem:** resposta do dono em 2026-12-06 (itens obrigatórios)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-21 — Mensagem final da pesquisa
+- **Enunciado:** a pesquisa tem uma mensagem final opcional (texto simples, até 500 caracteres, sem links), mostrada ao Respondente depois do envio. Se estiver vazia, a plataforma mostra "Obrigado, sua resposta foi enviada".
+- **Motivo:** o Pesquisador fala com o Respondente sem abrir caminho para links maliciosos numa tela de confiança.
+- **Valem:** texto de até 500 caracteres; mensagem vazia (usa o agradecimento padrão).
+- **Não valem:** mais de 500 caracteres; link na mensagem.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (o que o Respondente vê depois de enviar)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
 ## Perguntas em aberto
 - [x] **RN-01:** decidido em 2026-11-24: o IP também é dado que identifica (ver RN-01).
 - [x] **RN-05:** decidido em 2026-11-24: só um marcador no próprio navegador, sem IP (ver RN-05).
-- [ ] **RN-04:** para cada método, quais campos são adaptáveis? (já está nas perguntas em aberto da spec 000; decidir por método)
+- [ ] **RN-04:** para cada método, quais campos são adaptáveis, e quais itens podem ser opcionais (RN-20)? (já está nas perguntas em aberto da spec 000; decidir por método)
 - [ ] **RN-08:** qual é o texto exato do aviso?
 - [ ] **RN-08:** a regra vale para qualquer método traduzido no futuro, ou só para o TFA?
 - [x] **RN-09:** decidido em 2026-12-06: o link vale 24 horas (ver RN-09).
