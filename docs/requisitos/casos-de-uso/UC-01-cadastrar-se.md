@@ -51,4 +51,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - [x] **Confirmação do e-mail:** decidido em 2026-11-24 (RN-09).
 - [x] **E5 e RN-09:** o link vale 24 horas e o novo link é pedido pelo e-mail (RN-09).
 - [x] **E2 e RN-09:** conta não confirmada recebe novo link e o anterior deixa de valer (RN-09).
-- [ ] **Glossário:** "conta" é termo novo; a `/glossario` precisa defini-lo.
+- [x] **Glossário:** "conta" está definida no [glossário](../../produto/glossario.md) (2026-12-06).

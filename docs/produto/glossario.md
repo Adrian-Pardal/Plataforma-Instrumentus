@@ -19,6 +19,13 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Nome no código:** `Construct` (a confirmar)
 - **Origem:** [ficha do TFA](../metodos/tfa.md); CLAUDE.md §1
 
+### Conta
+- **Definição:** o cadastro de um Pesquisador na plataforma, com e-mail confirmado e senha; é dona das suas pesquisas. O Respondente não tem conta.
+- **Exemplo:** a conta que o Pesquisador cria no UC-01 e usa para entrar no UC-02.
+- **Sinônimos proibidos:** perfil, usuário
+- **Nome no código:** `Account` (a confirmar)
+- **Origem:** UC-01, UC-02; RN-02, RN-09; resposta do dono em 2026-12-06
+
 ### Escala
 - **Definição:** o conjunto ordenado de opções em que o respondente indica a sua resposta a um item, cada opção com um valor numérico.
 - **Exemplo:** a escala de 5 pontos do TFA, de "discordo totalmente" a "concordo totalmente".
@@ -106,9 +113,16 @@ Nomes no código: a confirmar quando a stack for decidida.
 ### Respondente
 - **Definição:** quem responde uma pesquisa pelo link público, sem se identificar.
 - **Exemplo:** alguém que recebe o link e responde pelo celular.
-- **Sinônimos proibidos:** participante (ver pergunta 3 em "Perguntas em aberto")
+- **Sinônimos proibidos:** participante (proibido no produto; permitido nas fichas de métodos, ao descrever a literatura original, onde o termo vale para quem participa do estudo)
 - **Nome no código:** `Respondent` (a confirmar)
 - **Origem:** [spec 000](../specs/000-visao-mvp.md); CLAUDE.md §1
+
+### Resposta
+- **Definição:** o conjunto de valores que um Respondente envia de uma vez, numa versão da pesquisa, sem dado que o identifique. Cada envio completo conta como uma resposta.
+- **Exemplo:** "baseado em 12 respostas" quer dizer 12 envios completos.
+- **Sinônimos proibidos:** envio, submissão. "Resposta" não designa o que se marca num item isolado (ver Valor).
+- **Nome no código:** `Response` (a confirmar)
+- **Origem:** RN-01, RN-05, RN-23; resposta do dono em 2026-12-06
 
 ### Resultado
 - **Definição:** tudo que uma seção mostra ao pesquisador a partir das respostas: os escores e o que o método define (como o % favorável), ou o aviso "sem respostas".
@@ -138,6 +152,13 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Nome no código:** `Subscale` (a confirmar)
 - **Origem:** [ficha do alfa de Cronbach](../metodos/alfa-de-cronbach.md); [ficha do TFA](../metodos/tfa.md); resposta do dono em 2026-11-24
 
+### Valor
+- **Definição:** o que o Respondente marca ou escreve em um item, dentro da escala; o valor bruto é guardado como veio (ver Item invertido).
+- **Exemplo:** o 4 marcado num item da escala de 5 pontos.
+- **Sinônimos proibidos:** resposta (para um item isolado), nota
+- **Nome no código:** `ItemValue` (a confirmar)
+- **Origem:** RN-01, RN-24; resposta do dono em 2026-12-06
+
 ### Versão da pesquisa
 - **Definição:** cada edição de uma pesquisa; só a última recebe respostas e uma versão publicada nunca muda (RN-10). Mudar uma pesquisa publicada cria uma nova versão (RN-11). Não confundir com "versão do instrumento", que é a variante de um método.
 - **Exemplo:** a V1 da pesquisa com TFA e Likert; ao trocar um item, o Pesquisador cria a V2.
@@ -156,8 +177,8 @@ Nomes no código: a confirmar quando a stack for decidida.
 Conflitos de nome que o dono ainda não decidiu. Cada um vira termo (ou sinônimo proibido) quando for respondido.
 
 - [x] 1. **Método × instrumento:** decidido em 2026-11-24: são coisas diferentes (ver "Método" e "Instrumento").
-- [ ] 2. **Resposta × envio:** um termo para o valor de um item e outro para o conjunto enviado?
-- [ ] 3. **Respondente × participante:** proibir "participante"? (17 usos, inclusive na ficha do TFA). Os papéis das fichas 360° e Delphi (avaliador, especialista) seriam termos à parte.
+- [x] 2. **Resposta × envio:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver "Resposta" e "Valor").
+- [x] 3. **Respondente × participante:** decidido em 2026-12-06: "participante" é proibido no produto e permitido nas fichas de métodos, ao descrever a literatura original (ver "Respondente"). Os papéis das fichas 360° e Delphi (avaliador, especialista) seguem como termos à parte, se entrarem no produto.
 - [x] 4. **Item × pergunta:** decidido em 2026-11-24: "item" é o termo oficial (ver "Item").
 - [x] 5. **Escore × resultado:** decidido em 2026-11-24: são dois termos (ver "Escore" e "Resultado").
 - [ ] 6. **Fluxo de coleta:** adiado em 2026-11-24. O termo não aparece nos docs nem no MVP; definir quando uma spec precisar.

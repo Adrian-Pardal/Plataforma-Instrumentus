@@ -45,4 +45,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - [x] **E2:** 5 tentativas erradas bloqueiam por 15 minutos (RN-15).
 - [x] **E4:** resposta neutra, sem revelar a conta (RN-14).
 - [x] **Duração:** 7 dias de inatividade, e "sair da conta" existe (RN-16).
-- [ ] **Glossário:** "conta" é termo novo (já anotado no UC-01).
+- [x] **Glossário:** "conta" está definida no [glossário](../../produto/glossario.md) (2026-12-06).

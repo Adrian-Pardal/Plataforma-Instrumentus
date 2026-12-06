@@ -293,4 +293,4 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [x] **RN-12:** decidido em 2026-12-06: a visão combinada entra no MVP.
 - [ ] **RN-12:** o que conta como seção "idêntica" quando só um campo adaptável muda (RN-04)?
 - [ ] **RN-24:** textos que começam com `=`, `+`, `-` ou `@` devem ser neutralizados no CSV (por exemplo, com um apóstrofo à frente) para não serem executados como fórmula na planilha? (recomendação: sim)
-- [ ] **Termos:** as RN-01 e RN-05 usam "resposta" para o envio completo. A decisão sobre "resposta × envio" está nas perguntas do [glossário](../produto/glossario.md).
+- [x] **Termos:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver [glossário](../produto/glossario.md)).
