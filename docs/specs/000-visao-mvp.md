@@ -57,7 +57,7 @@ permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisado
 - **CA-2 (erro)** — Dado um campo que o método não permite alterar, Quando o pesquisador tenta alterá-lo, Então a alteração é recusada.
 - **CA-3 (erro)** — Dado uma pesquisa sem nenhuma seção, Quando tenta publicar, Então a publicação é recusada.
 - **CA-4 (erro)** — Dado uma versão já publicada, Quando o pesquisador tenta alterar, adicionar ou remover uma seção, ou excluí-la, Então a ação é recusada (RN-10).
-- **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
+- **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
 
 ### RF-03 — Publicar e coletar respostas anônimas
 O pesquisador publica a pesquisa e compartilha o link; o respondente responde sem se identificar, no celular ou no
@@ -76,6 +76,7 @@ O pesquisador vê, por versão e por seção, o resultado calculado conforme o m
 - **CA-1 (sucesso)** — Dado respostas de teste da ficha do método, Quando o pesquisador abre os resultados, Então os valores batem com o teste de referência da ficha.
 - **CA-2 (erro)** — Dado uma pesquisa sem respostas, Quando abre os resultados, Então vê o aviso "sem respostas" e nenhum cálculo quebra.
 - **CA-3 (sucesso)** — Dado uma pesquisa com duas versões que têm respostas, Quando o pesquisador abre os resultados de uma versão, Então vê só as respostas dela (RN-12).
+- **CA-4 (sucesso)** — Dado uma seção idêntica nas duas versões (mesmos itens, escala e cálculo), Quando o pesquisador pede a visão combinada, Então o resultado junta as respostas das duas versões; uma seção alterada aparece só por versão (RN-12).
 
 ### RF-05 — Várias seções por pesquisa
 Uma pesquisa pode combinar métodos diferentes; cada seção calcula pelo seu método, sem misturar escores entre seções.

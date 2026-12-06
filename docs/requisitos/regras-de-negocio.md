@@ -123,10 +123,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-11 — Editar uma pesquisa publicada gera nova versão
-- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada cria uma nova versão, que começa como cópia da anterior e é editável até ser publicada. Ao publicar a nova versão, a anterior é encerrada e o link público continua o mesmo, mostrando a nova versão.
+- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada ou encerrada cria uma nova versão, que começa como cópia da versão mais recente e é editável até ser publicada. As versões são numeradas pela plataforma em sequência (V1, V2...). Só pode existir um rascunho de nova versão por vez. Ao publicar a nova versão, a anterior é encerrada (se ainda estava publicada) e o link público continua o mesmo, mostrando a nova versão.
 - **Motivo:** mudar a pesquisa sem perder as respostas já coletadas; só uma versão recebe respostas por vez (RN-06).
 - **Valem:** publicar a V2 → a V1 encerra, o link é o mesmo e as novas respostas vão para a V2.
-- **Não valem:** duas versões da mesma pesquisa recebendo respostas ao mesmo tempo; apagar ou alterar as respostas da V1 ao criar ou publicar a V2.
+- **Não valem:** duas versões da mesma pesquisa recebendo respostas ao mesmo tempo; dois rascunhos de nova versão ao mesmo tempo; apagar ou alterar as respostas da V1 ao criar ou publicar a V2.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (novas versões)
 - **Aplicada em:** a preencher na implementação
@@ -154,7 +154,9 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [ ] **RN-09:** como o pesquisador reenvia o link se o e-mail não chegar?
 - [ ] **RN-09:** o que acontece quando o e-mail já está cadastrado?
 - [ ] **RN-10:** um pedido de exclusão de dados de um respondente (LGPD) conflita com o congelamento da versão publicada?
-- [ ] **RN-11:** criar nova versão a partir de uma versão encerrada (não só da publicada) também vale?
-- [ ] **RN-11:** pode haver um rascunho de V2 aberto enquanto a V1 coleta? Há limite de versões?
-- [ ] **RN-12:** o que conta como seção "idêntica"? A visão combinada entra no MVP ou fica para depois?
+- [x] **RN-11:** decidido em 2026-12-06: vale criar nova versão a partir de uma versão encerrada (ver RN-11).
+- [x] **RN-11:** decidido em 2026-12-06: um rascunho de nova versão por vez, mesmo enquanto a atual coleta; versões numeradas V1, V2... (ver RN-11).
+- [ ] **RN-11:** há limite de versões por pesquisa?
+- [x] **RN-12:** decidido em 2026-12-06: a visão combinada entra no MVP.
+- [ ] **RN-12:** o que conta como seção "idêntica" quando só um campo adaptável muda (RN-04)?
 - [ ] **Termos:** as RN-01 e RN-05 usam "resposta" para o envio completo. A decisão sobre "resposta × envio" está nas perguntas do [glossário](../produto/glossario.md).

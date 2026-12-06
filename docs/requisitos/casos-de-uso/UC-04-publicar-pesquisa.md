@@ -28,7 +28,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Exceções
 - **E1 (passo 2).** A pesquisa não tem nenhuma seção → a publicação é recusada e a pesquisa continua não publicada (RF-02 CA-3, RN-07).
 - **E2 (passo 1).** A pesquisa já está publicada → **pergunta em aberto**.
-- **E3 (passo 1).** A pesquisa já está encerrada → **pergunta em aberto**.
+- **E3 (passo 1).** A versão já está encerrada → a publicação é recusada; para voltar a coletar, o Pesquisador cria uma nova versão (UC-09, RN-11).
 - **E4 (passo 1).** A pesquisa é de outro Pesquisador → acesso negado (RN-02).
 - **E5 (passo 3).** A plataforma falha ao publicar → a pesquisa continua não publicada, o Pesquisador é informado e pode tentar de novo. *(proposta minha)*
 
@@ -43,5 +43,5 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 
 ## Perguntas em aberto
 - [ ] **E2:** publicar uma pesquisa já publicada mostra o mesmo link ou recusa?
-- [ ] **E3:** uma pesquisa encerrada pode ser publicada de novo (reaberta)?
+- [x] **E3:** a mesma versão não se reabre; cria-se uma nova a partir dela (UC-09, RN-11).
 - [ ] O Pesquisador pode despublicar sem encerrar?

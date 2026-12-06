@@ -41,5 +41,5 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 
 ## Perguntas em aberto
 - [ ] Depois de encerrada, o Pesquisador continua vendo resultados (UC-06) e exportando respostas (UC-07)?
-- [ ] O encerramento pode ser desfeito (reabrir)? (liga-se à pergunta do UC-04, E3)
+- [x] O encerramento não se desfaz; para voltar a coletar, cria-se nova versão (UC-09, RN-11).
 - [ ] **E1 e E2:** encerrar uma pesquisa não publicada ou já encerrada é recusado ou não faz nada?
