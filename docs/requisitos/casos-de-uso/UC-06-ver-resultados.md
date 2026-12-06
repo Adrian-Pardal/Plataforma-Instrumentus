@@ -17,12 +17,12 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **Pós-condições (falha):** nenhum resultado é mostrado e nenhum dado muda.
 
 ## Fluxo principal
-1. O Pesquisador escolhe uma das suas pesquisas e pede os resultados.
+1. O Pesquisador escolhe uma das suas pesquisas e uma versão dela e pede os resultados.
 2. A plataforma calcula, para cada seção, o resultado pelo método da seção (RN-03).
-3. A plataforma mostra o resultado de cada seção, separado dos das outras.
+3. A plataforma mostra o resultado de cada seção da versão escolhida, separado dos das outras (RN-12).
 
 ## Fluxos alternativos
-- Nenhum decidido.
+- **1a.** O Pesquisador pede a visão combinada → para cada seção idêntica entre versões, a plataforma junta as respostas das versões; seções alteradas ficam só por versão (RN-12).
 
 ## Exceções
 - **E1 (passo 2).** A pesquisa ainda não tem respostas → a plataforma mostra o aviso "sem respostas" e nenhum cálculo quebra (RF-04 CA-2).
@@ -34,6 +34,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Regras de negócio envolvidas
 - RN-02 — Acesso só às próprias pesquisas (passo 1 e E2)
 - RN-03 — Seção calcula só pelo seu método (passos 2 e 3)
+- RN-12 — Resultado por versão, com visão combinada só de seções iguais (passo 3 e 1a)
 
 ## Inclui / estende
 - Nenhum.

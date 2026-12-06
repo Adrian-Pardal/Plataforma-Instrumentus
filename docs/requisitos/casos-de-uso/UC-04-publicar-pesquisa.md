@@ -12,7 +12,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **Outros atores:** nenhum
 - **Objetivo:** abrir a pesquisa para respostas e obter o link público para compartilhar.
 - **Origem:** [spec 000](../../specs/000-visao-mvp.md), RF-02 CA-3 e RF-03
-- **Pré-condições:** o Pesquisador entrou (UC-02) e tem uma pesquisa montada (UC-03) que ainda não foi publicada nem encerrada.
+- **Pré-condições:** o Pesquisador entrou (UC-02) e tem uma versão montada (UC-03) que ainda não foi publicada nem encerrada.
 - **Pós-condições (sucesso):** a pesquisa está publicada e aceita respostas (RN-06); existe um link público que o Pesquisador pode compartilhar.
 - **Pós-condições (falha):** a pesquisa continua não publicada e não aceita respostas.
 
@@ -23,7 +23,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 4. A plataforma mostra o link ao Pesquisador, que o compartilha com os respondentes.
 
 ## Fluxos alternativos
-- Nenhum decidido.
+- **3a.** A pesquisa já tinha uma versão publicada (esta é uma nova versão) → a plataforma encerra a versão anterior, o link continua o mesmo e passa a mostrar a nova versão (RN-11).
 
 ## Exceções
 - **E1 (passo 2).** A pesquisa não tem nenhuma seção → a publicação é recusada e a pesquisa continua não publicada (RF-02 CA-3, RN-07).
@@ -36,6 +36,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-02 — Acesso só às próprias pesquisas (E4)
 - RN-06 — Só pesquisa publicada recebe respostas (passo 3)
 - RN-07 — Pesquisa sem seção não se publica (passo 2 e E1)
+- RN-11 — Editar uma pesquisa publicada gera nova versão (3a)
 
 ## Inclui / estende
 - Nenhum.

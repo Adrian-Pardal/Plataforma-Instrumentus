@@ -2,7 +2,7 @@
 titulo: Glossário
 proposito: Dizer o nome oficial de cada conceito do domínio, com definição única e o nome usado no código
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /glossario
 relacionados: [../specs/000-visao-mvp.md, ../adr/0004-plataforma-multi-metodo-instrumentus.md, README.md]
 ---
@@ -90,7 +90,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), resposta do dono (pergunta 4)
 
 ### Pesquisa
-- **Definição:** o que o pesquisador cria e publica: uma ou mais seções, com um link público. Não confundir com "método de pesquisa", que é o Método.
+- **Definição:** o que o pesquisador cria e publica: uma ou mais seções, com um link público. Não confundir com "método de pesquisa", que é o Método. Tem uma ou mais versões (ver Versão da pesquisa).
 - **Exemplo:** uma pesquisa com uma seção TFA e uma seção Likert.
 - **Sinônimos proibidos:** formulário, enquete
 - **Nome no código:** `Survey` (a confirmar)
@@ -137,6 +137,13 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Sinônimos proibidos:** nenhum conhecido
 - **Nome no código:** `Subscale` (a confirmar)
 - **Origem:** [ficha do alfa de Cronbach](../metodos/alfa-de-cronbach.md); [ficha do TFA](../metodos/tfa.md); resposta do dono em 2026-11-24
+
+### Versão da pesquisa
+- **Definição:** cada edição de uma pesquisa; só a última recebe respostas e uma versão publicada nunca muda (RN-10). Mudar uma pesquisa publicada cria uma nova versão (RN-11). Não confundir com "versão do instrumento", que é a variante de um método.
+- **Exemplo:** a V1 da pesquisa com TFA e Likert; ao trocar um item, o Pesquisador cria a V2.
+- **Sinônimos proibidos:** revisão, edição
+- **Nome no código:** `SurveyVersion` (a confirmar)
+- **Origem:** resposta do dono em 2026-12-06 (novas versões); RN-10, RN-11, RN-12
 
 ### Versão do instrumento
 - **Definição:** cada variante publicada de um instrumento, que muda os itens ou o momento de aplicação; a versão usada fica guardada em cada resposta.

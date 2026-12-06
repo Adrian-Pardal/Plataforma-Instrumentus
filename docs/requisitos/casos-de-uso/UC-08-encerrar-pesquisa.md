@@ -23,7 +23,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 4. A plataforma informa que a pesquisa foi encerrada.
 
 ## Fluxos alternativos
-- Nenhum decidido.
+- **3a.** Uma nova versão é publicada (UC-04, 3a) → a plataforma encerra a versão anterior sem o Pesquisador pedir (RN-11).
 
 ## Exceções
 - **E1 (passo 2).** A pesquisa não está publicada → **pergunta em aberto**.
@@ -34,6 +34,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Regras de negócio envolvidas
 - RN-02 — Acesso só às próprias pesquisas (E3)
 - RN-06 — Só pesquisa publicada recebe respostas (passo 3)
+- RN-11 — Editar uma pesquisa publicada gera nova versão (3a)
 
 ## Inclui / estende
 - Nenhum.

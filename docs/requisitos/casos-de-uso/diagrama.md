@@ -2,7 +2,7 @@
 titulo: Diagrama de casos de uso
 proposito: Mostrar quem faz o quê na plataforma, em um só desenho
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [README.md, ../../specs/000-visao-mvp.md]
 ---
@@ -25,6 +25,7 @@ rectangle "Plataforma Instrumentus" {
   usecase "UC-06 Ver resultados" as UC06
   usecase "UC-07 Exportar respostas" as UC07
   usecase "UC-08 Encerrar pesquisa" as UC08
+  usecase "UC-09 Criar nova versão da pesquisa" as UC09
 }
 Pesquisador -- UC01
 Pesquisador -- UC02
@@ -34,5 +35,6 @@ Respondente -- UC05
 Pesquisador -- UC06
 Pesquisador -- UC07
 Pesquisador -- UC08
+Pesquisador -- UC09
 @enduml
 ```
