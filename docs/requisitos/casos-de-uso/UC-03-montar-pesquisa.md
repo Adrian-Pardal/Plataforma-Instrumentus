@@ -32,18 +32,22 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **E2 (qualquer passo).** O Pesquisador tenta mexer numa pesquisa de outro Pesquisador → acesso negado (RN-02).
 - **E3 (passo 4).** O valor de um campo adaptável é vazio ou inválido → **pergunta em aberto**.
 - **E4 (passo 6).** A plataforma falha ao guardar → nenhuma seção parcial é guardada, o Pesquisador é informado e pode tentar de novo. *(proposta minha)*
+- **E5 (qualquer passo).** A versão já está publicada → a alteração é recusada; o Pesquisador pode criar uma nova versão (RN-10, RN-11).
 
 ## Regras de negócio envolvidas
 - RN-02 — Acesso só às próprias pesquisas (E2)
 - RN-03 — Seção calcula só pelo seu método (passo 5)
 - RN-04 — Adaptação limitada do modelo (passo 4 e E1)
+- RN-10 — Versão publicada não se edita nem se exclui (E5)
+- RN-11 — Editar uma pesquisa publicada gera nova versão (E5)
 
 ## Inclui / estende
 - Nenhum.
 
 ## Perguntas em aberto
 - [ ] A pesquisa tem dados próprios além das seções (título, descrição)?
-- [ ] Depois de montada, o Pesquisador pode remover, reordenar ou editar seções? E depois de publicada?
+- [x] Remover ou editar seções: antes de publicar pode; depois de publicada, só por nova versão (RN-10, RN-11).
+- [ ] Antes de publicar, o Pesquisador pode reordenar as seções?
 - [ ] Há limite de seções por pesquisa?
 - [ ] **E3:** o que se faz com campo adaptável vazio, ou muito longo?
 - [ ] Quais campos cada método permite adaptar? (decisão por método, já na spec 000)

@@ -142,7 +142,7 @@ passam, **e (b)** uma pessoa real monta uma pesquisa, publica o link, recebe res
 - [x] Cadastro: confirmar o e-mail: decidido em 2026-11-24 (RN-09).
 - [x] Recuperar senha: decidido em 2026-11-24: entra como feature própria do roadmap (1a), logo depois da conta; fora das 7 features do MVP inicial.
 - [ ] Sair da conta: existe? E por quanto tempo o pesquisador continua dentro sem entrar de novo? (UC-02)
-- [ ] Editar ou excluir uma pesquisa: o pesquisador pode, depois de montada e depois de publicada? (UC-03)
+- [x] Editar ou excluir uma pesquisa: decidido em 2026-12-06: antes de publicar pode; versão publicada fica congelada (RN-10); mudar gera nova versão (RN-11); resultado por versão, com visão combinada de seções iguais (RN-12).
 - [ ] Formato da exportação (CSV ou outro) e o que ela inclui.
 - [ ] Metas de desempenho, volume por pesquisa e acessibilidade.
 - [ ] Anonimato e ligação de respostas: decidir antes do primeiro método que liga respostas (fora do MVP).

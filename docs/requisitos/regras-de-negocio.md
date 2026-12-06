@@ -111,6 +111,39 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Testes:** a preencher
 - **Status:** Vigente
 
+### RN-10 — Versão publicada não se edita nem se exclui
+- **Enunciado:** depois de publicada, uma versão da pesquisa não pode ter seções alteradas, adicionadas ou removidas, nem ser excluída.
+- **Motivo:** as respostas precisam bater com os itens que foram mostrados; mudar o instrumento no meio da coleta invalida o cálculo por construto (RN-03, RN-04). Para mudar, o Pesquisador cria uma nova versão (RN-11).
+- **Valem:** editar ou excluir uma versão ainda não publicada; encerrar uma versão publicada; criar nova versão a partir de uma publicada.
+- **Não valem:** editar seção, adicionar seção, remover seção ou excluir uma versão já publicada ou encerrada.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (editar ou excluir uma pesquisa; novas versões)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-11 — Editar uma pesquisa publicada gera nova versão
+- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada cria uma nova versão, que começa como cópia da anterior e é editável até ser publicada. Ao publicar a nova versão, a anterior é encerrada e o link público continua o mesmo, mostrando a nova versão.
+- **Motivo:** mudar a pesquisa sem perder as respostas já coletadas; só uma versão recebe respostas por vez (RN-06).
+- **Valem:** publicar a V2 → a V1 encerra, o link é o mesmo e as novas respostas vão para a V2.
+- **Não valem:** duas versões da mesma pesquisa recebendo respostas ao mesmo tempo; apagar ou alterar as respostas da V1 ao criar ou publicar a V2.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (novas versões)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-12 — Resultado por versão, com visão combinada só de seções iguais
+- **Enunciado:** o resultado é calculado separadamente por versão. A visão combinada junta respostas de versões diferentes só para uma seção que ficou idêntica entre elas (mesmos itens, escala e cálculo).
+- **Motivo:** aproveitar os dados antigos sem misturar itens diferentes e invalidar o cálculo do método (RN-03).
+- **Valem:** a média da seção "Carga" juntando a V1 e a V2, se a seção não mudou.
+- **Não valem:** uma média única misturando uma seção alterada com a sua versão anterior.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (métricas entre versões)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
 ## Perguntas em aberto
 - [x] **RN-01:** decidido em 2026-11-24: o IP também é dado que identifica (ver RN-01).
 - [x] **RN-05:** decidido em 2026-11-24: só um marcador no próprio navegador, sem IP (ver RN-05).
@@ -120,4 +153,8 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [ ] **RN-09:** por quanto tempo o link de confirmação vale?
 - [ ] **RN-09:** como o pesquisador reenvia o link se o e-mail não chegar?
 - [ ] **RN-09:** o que acontece quando o e-mail já está cadastrado?
+- [ ] **RN-10:** um pedido de exclusão de dados de um respondente (LGPD) conflita com o congelamento da versão publicada?
+- [ ] **RN-11:** criar nova versão a partir de uma versão encerrada (não só da publicada) também vale?
+- [ ] **RN-11:** pode haver um rascunho de V2 aberto enquanto a V1 coleta? Há limite de versões?
+- [ ] **RN-12:** o que conta como seção "idêntica"? A visão combinada entra no MVP ou fica para depois?
 - [ ] **Termos:** as RN-01 e RN-05 usam "resposta" para o envio completo. A decisão sobre "resposta × envio" está nas perguntas do [glossário](../produto/glossario.md).
