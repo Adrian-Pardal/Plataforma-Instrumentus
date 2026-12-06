@@ -17,6 +17,7 @@ a partir de `docs/templates/handoff.md`. O mais recente fica no topo.
 
 | Data | Assunto | Arquivo |
 |------|---------|---------|
+| 2026-12-06 | fase 4: revisão e merge do PR #32 | [2026-12-06-revisao-e-merge-pr-32.md](2026-12-06-revisao-e-merge-pr-32.md) |
 | 2026-12-06 | fase 4: perguntas em aberto (versões, conta, pausa, resposta, exportação) | [2026-12-06-perguntas-em-aberto-fase-4.md](2026-12-06-perguntas-em-aberto-fase-4.md) |
 | 2026-11-24 | fase 4: produto e requisitos (spec 000, regras, casos de uso, glossário) | [2026-11-24-fase-4-produto-e-requisitos.md](2026-11-24-fase-4-produto-e-requisitos.md) |
 | 2026-11-22 | merge do PR #28 (licença, citação e fichas dos métodos) | [2026-11-22-merge-do-pr-28.md](2026-11-22-merge-do-pr-28.md) |
