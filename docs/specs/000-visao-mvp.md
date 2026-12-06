@@ -49,6 +49,8 @@ O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha
 - **CA-4 (erro)** — Dado um cadastro com e-mail ainda não confirmado, Quando tenta entrar, Então não entra (RN-09).
 - **CA-5 (erro)** — Dado uma senha com menos de 10 caracteres, Quando o pesquisador se cadastra, Então o cadastro é recusado (RN-13).
 - **CA-6 (abuso)** — Dado 5 tentativas erradas seguidas com o mesmo e-mail, Quando tenta entrar de novo, Então a entrada fica bloqueada por 15 minutos, tenha o e-mail conta ou não (RN-15).
+- **CA-7 (sucesso)** — Dado um pesquisador dentro da plataforma, Quando pede para sair, Então a sessão termina e ele precisa entrar de novo (RN-16).
+- **CA-8 (erro)** — Dado um pesquisador sem usar a plataforma por mais de 7 dias, Quando volta, Então precisa entrar de novo (RN-16).
 
 ### RF-02 — Montar pesquisa por modelos
 O pesquisador cria uma pesquisa com seções; cada seção parte de um modelo padrão do método e aceita só as adaptações
@@ -61,6 +63,7 @@ permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisado
 - **CA-4 (erro)** — Dado uma versão já publicada, Quando o pesquisador tenta alterar, adicionar ou remover uma seção, ou excluí-la, Então a ação é recusada (RN-10).
 - **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
 - **CA-6 (erro)** — Dado um título vazio ou uma 11ª seção, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-18, RN-19).
+- **CA-7 (sucesso)** — Dado uma versão em rascunho com várias seções, Quando o pesquisador as reordena, Então a nova ordem é guardada; numa versão já publicada a reordenação é recusada (RN-19, RN-10).
 
 ### RF-03 — Publicar e coletar respostas anônimas
 O pesquisador publica a pesquisa e compartilha o link, e pode pausar e retomar a coleta; o respondente responde sem se
@@ -74,6 +77,7 @@ identificar, no celular ou no computador.
 - **CA-5 (sucesso)** — Dado uma versão pausada, Quando alguém abre o link, Então vê o aviso de indisponível e não responde; ao retomar, o mesmo link volta a aceitar respostas (RN-17).
 - **CA-6 (erro)** — Dado um item obrigatório em branco, Quando o respondente envia, Então o envio é recusado e a tela indica os itens a corrigir (RN-20).
 - **CA-7 (sucesso)** — Dado um envio concluído, Quando o respondente o conclui, Então vê a mensagem final do pesquisador ou o agradecimento padrão (RN-21).
+- **CA-8 (erro)** — Dado uma versão que não está publicada, Quando o pesquisador pede para pausar, ou que não está pausada, Quando pede para retomar, Então o pedido é recusado com aviso e nada muda (RN-17).
 
 ### RF-04 — Resultados e encerramento
 O pesquisador vê, por versão e por seção, o resultado calculado conforme o método, e encerra a pesquisa.
@@ -84,6 +88,8 @@ O pesquisador vê, por versão e por seção, o resultado calculado conforme o m
 - **CA-3 (sucesso)** — Dado uma pesquisa com duas versões que têm respostas, Quando o pesquisador abre os resultados de uma versão, Então vê só as respostas dela (RN-12).
 - **CA-4 (sucesso)** — Dado uma seção idêntica nas duas versões (RN-12), Quando o pesquisador pede a visão combinada, Então o resultado junta as respostas das duas versões; uma seção alterada aparece só por versão (RN-12).
 - **CA-5 (sucesso)** — Dado uma versão com a coleta em andamento, Quando o pesquisador abre os resultados, Então vê o resultado parcial de cada seção com "baseado em N respostas" (RN-22, RN-23).
+- **CA-6 (sucesso)** — Dado uma versão publicada ou pausada, Quando o pesquisador a encerra, Então ela deixa de aceitar respostas e os resultados e a exportação continuam disponíveis (RN-06, RN-22).
+- **CA-7 (erro)** — Dado uma versão em rascunho ou já encerrada, Quando o pesquisador tenta encerrá-la, Então o pedido é recusado com aviso e nada muda.
 
 ### RF-05 — Várias seções por pesquisa
 Uma pesquisa pode combinar métodos diferentes; cada seção calcula pelo seu método, sem misturar escores entre seções.
@@ -109,6 +115,7 @@ O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 - **CA-4 (erro)** — Dado uma versão sem respostas, Quando o pesquisador exporta, Então vê o aviso "sem respostas" e nenhum arquivo é gerado (RN-24).
 - **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por envio, os valores brutos de cada item e nenhum escore (RN-24).
 - **CA-6 (abuso)** — Dado um valor de texto que começa com `=`, `+`, `-` ou `@`, Quando o pesquisador exporta, Então o CSV o traz com um apóstrofo à frente (RN-24).
+- **CA-7 (sucesso)** — Dado uma versão com a coleta em andamento ou já encerrada, Quando o pesquisador exporta, Então recebe as respostas já coletadas (RN-22).
 
 ## Regras de negócio
 Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Cada critério de aceite acima aponta
