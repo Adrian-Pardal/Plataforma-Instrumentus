@@ -82,7 +82,7 @@ O pesquisador vê, por versão e por seção, o resultado calculado conforme o m
 - **CA-1 (sucesso)** — Dado respostas de teste da ficha do método, Quando o pesquisador abre os resultados, Então os valores batem com o teste de referência da ficha.
 - **CA-2 (erro)** — Dado uma pesquisa sem respostas, Quando abre os resultados, Então vê o aviso "sem respostas" e nenhum cálculo quebra.
 - **CA-3 (sucesso)** — Dado uma pesquisa com duas versões que têm respostas, Quando o pesquisador abre os resultados de uma versão, Então vê só as respostas dela (RN-12).
-- **CA-4 (sucesso)** — Dado uma seção idêntica nas duas versões (mesmos itens, escala e cálculo), Quando o pesquisador pede a visão combinada, Então o resultado junta as respostas das duas versões; uma seção alterada aparece só por versão (RN-12).
+- **CA-4 (sucesso)** — Dado uma seção idêntica nas duas versões (RN-12), Quando o pesquisador pede a visão combinada, Então o resultado junta as respostas das duas versões; uma seção alterada aparece só por versão (RN-12).
 - **CA-5 (sucesso)** — Dado uma versão com a coleta em andamento, Quando o pesquisador abre os resultados, Então vê o resultado parcial de cada seção com "baseado em N respostas" (RN-22, RN-23).
 
 ### RF-05 — Várias seções por pesquisa
@@ -108,6 +108,7 @@ O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 - **CA-3 (abuso)** — Dado qualquer exportação, Então o arquivo não contém dado que identifique o respondente.
 - **CA-4 (erro)** — Dado uma versão sem respostas, Quando o pesquisador exporta, Então vê o aviso "sem respostas" e nenhum arquivo é gerado (RN-24).
 - **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por envio, os valores brutos de cada item e nenhum escore (RN-24).
+- **CA-6 (abuso)** — Dado um valor de texto que começa com `=`, `+`, `-` ou `@`, Quando o pesquisador exporta, Então o CSV o traz com um apóstrofo à frente (RN-24).
 
 ## Regras de negócio
 Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Cada critério de aceite acima aponta

@@ -29,7 +29,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 
 ## Exceções
 - **E1 (passo 2).** O e-mail não tem formato válido → o cadastro é recusado e a plataforma indica que o e-mail é inválido; nenhuma conta é criada.
-- **E2 (passo 2).** O e-mail já tem conta → nenhuma conta nova é criada e a tela responde de forma neutra (RN-14). Se a conta ainda não foi confirmada, a plataforma reenvia o link e invalida o anterior (RN-09). Se já foi confirmada, o e-mail enviado diz que já existe uma conta. *(proposta minha: confirme)*
+- **E2 (passo 2).** O e-mail já tem conta → nenhuma conta nova é criada e a tela responde de forma neutra (RN-14). Se a conta ainda não foi confirmada, a plataforma reenvia o link e invalida o anterior (RN-09). Se já foi confirmada, o e-mail enviado diz que já existe uma conta.
 - **E3 (passo 2).** A senha não atende à RN-13 → o cadastro é recusado e a plataforma diz o que falta.
 - **E4 (passo 3).** A plataforma falha ao criar a conta → nenhuma conta parcial fica criada, o Pesquisador é informado e pode tentar de novo. *(proposta minha: confirme)*
 - **E5 (passo 5).** O link é inválido ou expirou → o e-mail não é confirmado e a conta continua sem permitir entrar; o Pesquisador segue o fluxo alternativo 5a (RN-09).

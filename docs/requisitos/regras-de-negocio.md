@@ -101,10 +101,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-09 — Só entra na conta quem confirmou o e-mail
-- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14).
+- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14). Os pedidos de novo link são limitados a 1 por minuto e 5 por hora por e-mail digitado, tenha conta ou não.
 - **Motivo:** garantir que o e-mail pertence a quem se cadastrou, já que ele identifica o dono das pesquisas (RN-02).
 - **Valem:** o pesquisador abre o link em até 24 horas e depois entra com e-mail e senha; pede novo link e recebe outro, e o antigo deixa de valer.
-- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído.
+- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído; mais de 5 pedidos de novo link em uma hora.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-11-24 (cadastro)
 - **Aplicada em:** a preencher na implementação
@@ -123,7 +123,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-11 — Editar uma pesquisa publicada gera nova versão
-- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada, pausada ou encerrada cria uma nova versão, que começa como cópia da versão mais recente e é editável até ser publicada. As versões são numeradas pela plataforma em sequência (V1, V2...). Só pode existir um rascunho de nova versão por vez. Ao publicar a nova versão, a anterior é encerrada (se ainda estava publicada ou pausada) e o link público continua o mesmo, mostrando a nova versão.
+- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada, pausada ou encerrada cria uma nova versão, que começa como cópia da versão mais recente e é editável até ser publicada. As versões são numeradas pela plataforma em sequência (V1, V2...). Só pode existir um rascunho de nova versão por vez. Ao publicar a nova versão, a anterior é encerrada (se ainda estava publicada ou pausada) e o link público continua o mesmo, mostrando a nova versão. Não há limite de versões por pesquisa no MVP.
 - **Motivo:** mudar a pesquisa sem perder as respostas já coletadas; só uma versão recebe respostas por vez (RN-06).
 - **Valem:** publicar a V2 → a V1 encerra, o link é o mesmo e as novas respostas vão para a V2.
 - **Não valem:** duas versões da mesma pesquisa recebendo respostas ao mesmo tempo; dois rascunhos de nova versão ao mesmo tempo; apagar ou alterar as respostas da V1 ao criar ou publicar a V2.
@@ -134,10 +134,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-12 — Resultado por versão, com visão combinada só de seções iguais
-- **Enunciado:** o resultado é calculado separadamente por versão. A visão combinada junta respostas de versões diferentes só para uma seção que ficou idêntica entre elas (mesmos itens, escala e cálculo).
+- **Enunciado:** o resultado é calculado separadamente por versão. A visão combinada junta respostas de versões diferentes só para uma seção que ficou idêntica entre elas. Uma seção é idêntica quando tem o mesmo método, a mesma versão do instrumento, os mesmos itens, escala e cálculo e os mesmos valores nos campos adaptáveis; qualquer diferença a torna alterada.
 - **Motivo:** aproveitar os dados antigos sem misturar itens diferentes e invalidar o cálculo do método (RN-03).
 - **Valem:** a média da seção "Carga" juntando a V1 e a V2, se a seção não mudou.
-- **Não valem:** uma média única misturando uma seção alterada com a sua versão anterior.
+- **Não valem:** uma média única misturando uma seção alterada com a sua versão anterior; juntar uma seção cujo campo adaptável mudou.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (métricas entre versões)
 - **Aplicada em:** a preencher na implementação
@@ -266,10 +266,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-24 — Exportação em CSV com respostas brutas, por versão
-- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por envio, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão. Não inclui escores nem dado que identifique o respondente (RN-01). Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
+- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por envio, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão. Não inclui escores nem dado que identifique o respondente (RN-01). Valores de texto que começam com `=`, `+`, `-` ou `@` saem com um apóstrofo à frente, para não serem executados como fórmula na planilha; a documentação da exportação avisa que o texto muda em um caractere. Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
 - **Motivo:** abre em qualquer planilha, serve para análise externa e para conferir os cálculos.
 - **Valem:** CSV com os valores que o respondente marcou, uma linha por envio.
-- **Não valem:** arquivo com escores calculados; arquivo vazio de uma versão sem respostas; qualquer coluna que identifique o respondente.
+- **Não valem:** arquivo com escores calculados; arquivo vazio de uma versão sem respostas; qualquer coluna que identifique o respondente; texto exportado que começa com `=` sem neutralização.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (formato e conteúdo da exportação; exportar versão sem respostas)
 - **Aplicada em:** a preencher na implementação
@@ -285,12 +285,12 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [x] **RN-09:** decidido em 2026-12-06: o link vale 24 horas (ver RN-09).
 - [x] **RN-09:** decidido em 2026-12-06: pede-se novo link pelo e-mail, com resposta neutra (ver RN-09, RN-14).
 - [x] **RN-09:** decidido em 2026-12-06: e-mail já cadastrado recebe resposta neutra; conta não confirmada recebe novo link (ver RN-09, RN-14).
-- [ ] **RN-09:** há limite de pedidos de novo link, para não virar spam?
+- [x] **RN-09:** decidido em 2026-12-06: 1 pedido por minuto e 5 por hora por e-mail digitado (ver RN-09).
 - [ ] **RN-10:** um pedido de exclusão de dados de um respondente (LGPD) conflita com o congelamento da versão publicada?
 - [x] **RN-11:** decidido em 2026-12-06: vale criar nova versão a partir de uma versão encerrada (ver RN-11).
 - [x] **RN-11:** decidido em 2026-12-06: um rascunho de nova versão por vez, mesmo enquanto a atual coleta; versões numeradas V1, V2... (ver RN-11).
-- [ ] **RN-11:** há limite de versões por pesquisa?
+- [x] **RN-11:** decidido em 2026-12-06: sem limite de versões no MVP (ver RN-11).
 - [x] **RN-12:** decidido em 2026-12-06: a visão combinada entra no MVP.
-- [ ] **RN-12:** o que conta como seção "idêntica" quando só um campo adaptável muda (RN-04)?
-- [ ] **RN-24:** textos que começam com `=`, `+`, `-` ou `@` devem ser neutralizados no CSV (por exemplo, com um apóstrofo à frente) para não serem executados como fórmula na planilha? (recomendação: sim)
+- [x] **RN-12:** decidido em 2026-12-06: seção idêntica exige também os mesmos valores nos campos adaptáveis (ver RN-12).
+- [x] **RN-24:** decidido em 2026-12-06: textos que começam com `=`, `+`, `-` ou `@` são neutralizados com um apóstrofo no CSV (ver RN-24).
 - [x] **Termos:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver [glossário](../produto/glossario.md)).

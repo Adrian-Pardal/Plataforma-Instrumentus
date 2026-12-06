@@ -51,4 +51,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - [x] **E5:** todos os itens são obrigatórios, exceto onde o método permitir (RN-20).
 - [x] Salvar e continuar depois: não existe; envia de uma vez (decidido em 2026-12-06).
 - [x] O que o Respondente vê depois de enviar: a mensagem final do Pesquisador ou o agradecimento padrão (RN-21).
-- [ ] **E4:** o Respondente perde o que digitou quando o envio é recusado. Aceitável no MVP, ou a tela deve tentar preservar o preenchimento?
+- [x] **E4:** o Respondente perde o que digitou quando o envio é recusado; aceitável no MVP: a tela avisa e não preserva o preenchimento (decidido em 2026-12-06).
