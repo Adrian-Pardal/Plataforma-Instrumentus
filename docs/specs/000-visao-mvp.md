@@ -2,14 +2,14 @@
 titulo: Spec 000 — Visão do MVP
 proposito: Dizer o que entra no MVP da Instrumentus, o que fica de fora e em quais features ele se divide
 status: vigente
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /entrevista-spec
 relacionados: [../adr/0004-plataforma-multi-metodo-instrumentus.md, ../metodos/README.md, ../produto/visao.md, ../produto/roadmap.md, ../requisitos/regras-de-negocio.md, ../requisitos/casos-de-uso/README.md]
 ---
 
 # Spec: Visão do MVP
 
-- **Status:** Aprovada (pelo dono, em 2026-11-24)
+- **Status:** Aprovada (pelo dono, em 2026-11-24; mudanças de 2026-12-06 aprovadas pelo dono em 2026-12-06)
 - **Data:** 2026-11-24
 - **Plano:** não se aplica (esta spec orienta as specs das features; não vira código sozinha)
 
@@ -40,38 +40,62 @@ Nível de visão: cada RF corresponde a uma ou mais features do roadmap. Os crit
 feature.
 
 ### RF-01 — Conta do pesquisador
-O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha; vê só as pesquisas dele.
+O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha; vê só as pesquisas dele e pode sair da conta.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado um pesquisador cadastrado, Quando ele entra, Então vê a lista só das suas pesquisas.
-- **CA-2 (erro)** — Dado uma senha errada, Quando tenta entrar, Então não entra e a mensagem não revela se o e-mail existe.
+- **CA-2 (erro)** — Dado uma senha errada, Quando tenta entrar, Então não entra e a mensagem não revela se o e-mail existe; o mesmo vale para o cadastro com e-mail já existente (RN-14).
 - **CA-3 (abuso)** — Dado a pesquisa de outro pesquisador, Quando alguém tenta abri-la ou alterá-la, Então o acesso é negado.
 - **CA-4 (erro)** — Dado um cadastro com e-mail ainda não confirmado, Quando tenta entrar, Então não entra (RN-09).
+- **CA-5 (erro)** — Dado uma senha com menos de 10 caracteres, Quando o pesquisador se cadastra, Então o cadastro é recusado (RN-13).
+- **CA-6 (abuso)** — Dado 5 tentativas erradas seguidas com o mesmo e-mail, Quando tenta entrar de novo, Então a entrada fica bloqueada por 15 minutos, tenha o e-mail conta ou não (RN-15).
+- **CA-7 (sucesso)** — Dado um pesquisador dentro da plataforma, Quando pede para sair, Então a sessão termina e ele precisa entrar de novo (RN-16).
+- **CA-8 (erro)** — Dado um pesquisador sem usar a plataforma por mais de 7 dias, Quando volta, Então precisa entrar de novo (RN-16).
+- **CA-9 (abuso)** — Dado mais de 1 pedido de novo link ou cadastro com e-mail já existente por minuto, ou mais de 5 por hora, com o mesmo e-mail, Quando a pessoa insiste, Então a tela responde de forma neutra e nenhum e-mail é enviado (RN-09, RN-14).
 
 ### RF-02 — Montar pesquisa por modelos
 O pesquisador cria uma pesquisa com seções; cada seção parte de um modelo padrão do método e aceita só as adaptações
-permitidas.
+permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisador cria uma nova versão.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado um modelo de método, Quando o pesquisador o adiciona como seção, Então os itens e o cálculo são os do método.
 - **CA-2 (erro)** — Dado um campo que o método não permite alterar, Quando o pesquisador tenta alterá-lo, Então a alteração é recusada.
 - **CA-3 (erro)** — Dado uma pesquisa sem nenhuma seção, Quando tenta publicar, Então a publicação é recusada.
+- **CA-4 (erro)** — Dado uma versão já publicada, Quando o pesquisador tenta alterar, adicionar ou remover uma seção, ou excluí-la, Então a ação é recusada (RN-10).
+- **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada, pausada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
+- **CA-6 (erro)** — Dado um título vazio ou uma 11ª seção, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-18, RN-19).
+- **CA-7 (sucesso)** — Dado uma versão em rascunho com várias seções, Quando o pesquisador as reordena, Então a nova ordem é guardada; numa versão já publicada a reordenação é recusada (RN-19, RN-10).
+- **CA-8 (sucesso)** — Dado uma versão em rascunho, Quando o pesquisador a exclui e confirma, Então ela é excluída; se era a única versão de uma pesquisa nunca publicada, a pesquisa inteira é excluída; as versões publicadas, pausadas ou encerradas e as suas respostas ficam intactas (RN-10).
+- **CA-9 (erro)** — Dado um link em título, descrição, campo adaptável ou mensagem final, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-25).
+- **CA-10 (erro)** — Dado uma mensagem final com mais de 500 caracteres, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-21).
+- **CA-11 (abuso)** — Dado um texto do pesquisador com marcação HTML ou código, Quando o respondente abre a pesquisa, Então o texto aparece como foi escrito e nada é executado (RN-25).
 
 ### RF-03 — Publicar e coletar respostas anônimas
-O pesquisador publica a pesquisa e compartilha o link; o respondente responde sem se identificar, no celular ou no
-computador.
+O pesquisador publica a pesquisa e compartilha o link, e pode pausar e retomar a coleta; o respondente responde sem se
+identificar, no celular ou no computador.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado uma pesquisa publicada, Quando o respondente envia, Então a resposta é guardada sem dado que o identifique.
-- **CA-2 (erro)** — Dado uma pesquisa não publicada ou encerrada, Quando alguém abre o link, Então não consegue responder.
-- **CA-3 (abuso)** — Dado um navegador que já respondeu, Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
+- **CA-2 (erro)** — Dado uma pesquisa não publicada, pausada ou encerrada, Quando alguém abre o link, Então não consegue responder.
+- **CA-3 (abuso)** — Dado um navegador que já respondeu a pesquisa (em qualquer versão), Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
+- **CA-4 (sucesso)** — Dado uma nova versão, Quando o pesquisador a publica, Então a versão anterior é encerrada e o mesmo link passa a mostrar a nova (RN-11).
+- **CA-5 (sucesso)** — Dado uma versão pausada, Quando alguém abre o link, Então vê o aviso de indisponível e não responde; ao retomar, o mesmo link volta a aceitar respostas (RN-17).
+- **CA-6 (erro)** — Dado um item obrigatório em branco, Quando o respondente envia, Então o envio é recusado e a tela indica os itens a corrigir (RN-20).
+- **CA-7 (sucesso)** — Dado uma resposta recém-enviada, Quando a plataforma a guarda, Então o respondente vê a mensagem final do pesquisador ou o agradecimento padrão (RN-21).
+- **CA-8 (erro)** — Dado uma versão que não está publicada, Quando o pesquisador pede para pausar, ou que não está pausada, Quando pede para retomar, Então o pedido é recusado com aviso e nada muda (RN-17).
 
 ### RF-04 — Resultados e encerramento
-O pesquisador vê, por seção, o resultado calculado conforme o método, e encerra a pesquisa.
+O pesquisador vê, por versão e por seção, o resultado calculado conforme o método, e encerra a pesquisa.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado respostas de teste da ficha do método, Quando o pesquisador abre os resultados, Então os valores batem com o teste de referência da ficha.
 - **CA-2 (erro)** — Dado uma pesquisa sem respostas, Quando abre os resultados, Então vê o aviso "sem respostas" e nenhum cálculo quebra.
+- **CA-3 (sucesso)** — Dado uma pesquisa com duas versões que têm respostas, Quando o pesquisador abre os resultados de uma versão, Então vê só as respostas dela (RN-12).
+- **CA-4 (sucesso)** — Dado uma seção idêntica nas duas versões (RN-12), Quando o pesquisador pede a visão combinada, Então o resultado junta as respostas das duas versões; uma seção alterada aparece só por versão (RN-12).
+- **CA-5 (sucesso)** — Dado uma versão com a coleta em andamento, Quando o pesquisador abre os resultados, Então vê o resultado parcial de cada seção com "baseado em N respostas" (RN-22, RN-23).
+- **CA-6 (sucesso)** — Dado uma versão publicada ou pausada, Quando o pesquisador a encerra, Então ela deixa de aceitar respostas e os resultados e a exportação continuam disponíveis (RN-06, RN-22).
+- **CA-7 (erro)** — Dado uma versão em rascunho ou já encerrada, Quando o pesquisador tenta encerrá-la, Então o pedido é recusado com aviso e nada muda.
+- **CA-8 (abuso)** — Dado um texto livre do respondente com marcação HTML ou código, Quando o pesquisador abre os resultados, Então o texto aparece como foi escrito e nada é executado (RN-25).
 
 ### RF-05 — Várias seções por pesquisa
 Uma pesquisa pode combinar métodos diferentes; cada seção calcula pelo seu método, sem misturar escores entre seções.
@@ -88,25 +112,26 @@ abertas; AIM/IAM/FIM e SUS. Cada um segue a sua ficha em docs/metodos/.
 - **CA-2 (aviso)** — Dado uma seção cujos itens são tradução sem validação (o TFA, no MVP), Quando o pesquisador a monta ou o respondente a responde, Então o aviso de tradução não validada aparece aos dois (RN-08).
 
 ### RF-07 — Exportar respostas
-O pesquisador baixa as respostas de uma pesquisa em planilha.
+O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado uma pesquisa com respostas, Quando o pesquisador exporta, Então recebe um arquivo com todas elas.
 - **CA-2 (abuso)** — Dado a pesquisa de outro pesquisador, Quando alguém tenta exportá-la, Então o acesso é negado.
 - **CA-3 (abuso)** — Dado qualquer exportação, Então o arquivo não contém dado que identifique o respondente.
+- **CA-4 (erro)** — Dado uma versão sem respostas, Quando o pesquisador exporta, Então vê o aviso "sem respostas" e nenhum arquivo é gerado (RN-24).
+- **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por resposta, os valores brutos de cada item e nenhum escore (RN-24).
+- **CA-6 (abuso)** — Dado um valor de texto que começa com `=`, `+`, `-`, `@`, tabulação ou retorno de carro, Quando o pesquisador exporta, Então o CSV o traz com um apóstrofo à frente (RN-24).
+- **CA-7 (sucesso)** — Dado uma versão com a coleta em andamento ou já encerrada, Quando o pesquisador exporta, Então recebe as respostas já coletadas (RN-22).
 
 ## Regras de negócio
-Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Esta spec usa as regras
-RN-01 (resposta anônima), RN-02 (acesso só às próprias pesquisas), RN-03 (seção calcula só pelo seu método),
-RN-04 (adaptação limitada do modelo), RN-05 (limite leve por navegador), RN-06 (só pesquisa publicada recebe
-respostas), RN-07 (pesquisa sem seção não se publica), RN-08 (instrumento traduzido sem validação é sinalizado) e
-RN-09 (só entra na conta quem confirmou o e-mail). Regras de um método ficam na ficha dele; o TFA, por
-construto e sem escore único, está na [ficha do TFA](../metodos/tfa.md).
+Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Os critérios de aceite que nascem de
+uma regra a citam (RN-xx); a ligação de todos eles com as regras e os casos de uso está na
+[matriz de rastreabilidade](../requisitos/rastreabilidade.md). Regras de um método ficam na ficha dele; o TFA, por construto e sem escore único, está na [ficha do TFA](../metodos/tfa.md).
 
 ## Requisitos não funcionais
 - A página de resposta funciona em celular e computador. O pesquisador usa só computador nesta versão.
 - Privacidade: resposta anônima; dados pessoais só do pesquisador (e-mail, senha).
-- A plataforma envia e-mail (confirmação de cadastro). Como enviar vira ADR quando a stack for decidida.
+- A plataforma envia e-mail em três casos: confirmação de cadastro, novo link de confirmação e aviso de cadastro com e-mail já existente (RN-09, RN-14). O bloqueio por tentativas (RN-15) não envia e-mail. Como enviar vira ADR quando a stack for decidida.
 - Demais metas (desempenho, volume, acessibilidade, retenção): em "Perguntas em aberto".
 
 ## Casos de abuso
@@ -126,6 +151,7 @@ Aprovados pelo dono junto com a spec, em 2026-11-24:
 - Respostas ligadas à mesma pessoa (pré e pós, Delphi, 360°); depende da decisão de anonimato.
 - Vários pesquisadores na mesma pesquisa.
 - Outros idiomas além do português.
+- Vídeo ou outra mídia para o respondente assistir dentro da pesquisa (decidido em 2026-12-06); candidatas: link de vídeo de sites permitidos ou vídeo enviado à plataforma. Pelo MVP, o Pesquisador compartilha o vídeo por fora, junto com o link da pesquisa. A RN-25 (texto simples, sem links) vale do jeito que está.
 
 ## Critério de pronto
 O MVP está pronto quando **(a)** os 7 métodos da etapa 1 batem com os testes de referência das fichas e todos os testes
@@ -141,8 +167,8 @@ passam, **e (b)** uma pessoa real monta uma pesquisa, publica o link, recebe res
 - [ ] Retenção e exclusão de dados (LGPD); a skill `lgpd` ainda não existe.
 - [x] Cadastro: confirmar o e-mail: decidido em 2026-11-24 (RN-09).
 - [x] Recuperar senha: decidido em 2026-11-24: entra como feature própria do roadmap (1a), logo depois da conta; fora das 7 features do MVP inicial.
-- [ ] Sair da conta: existe? E por quanto tempo o pesquisador continua dentro sem entrar de novo? (UC-02)
-- [ ] Editar ou excluir uma pesquisa: o pesquisador pode, depois de montada e depois de publicada? (UC-03)
-- [ ] Formato da exportação (CSV ou outro) e o que ela inclui.
+- [x] Sair da conta: decidido em 2026-12-06: existe, e a sessão dura 7 dias de inatividade (RN-16).
+- [x] Editar ou excluir uma pesquisa: decidido em 2026-12-06: antes de publicar pode; versão publicada fica congelada (RN-10); mudar gera nova versão (RN-11); resultado por versão, com visão combinada de seções iguais (RN-12).
+- [x] Formato da exportação: decidido em 2026-12-06: CSV com respostas brutas, por versão, sem escores (RN-24).
 - [ ] Metas de desempenho, volume por pesquisa e acessibilidade.
 - [ ] Anonimato e ligação de respostas: decidir antes do primeiro método que liga respostas (fora do MVP).

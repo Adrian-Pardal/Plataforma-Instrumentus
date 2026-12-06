@@ -2,7 +2,7 @@
 titulo: UC-01 — Cadastrar-se
 proposito: Descrever como o Pesquisador cria a sua conta
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md]
 ---
@@ -22,31 +22,34 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 3. A plataforma cria a conta.
 4. A plataforma envia ao e-mail informado um link de confirmação e avisa o Pesquisador para abri-lo.
 5. O Pesquisador abre o link.
-6. A plataforma confirma o e-mail e informa que o cadastro foi concluído.
+6. A plataforma confirma o e-mail, informa que o cadastro foi concluído e leva o Pesquisador à tela de entrar (UC-02).
 
 ## Fluxos alternativos
-- Nenhum decidido. O reenvio do link está em aberto (ver abaixo).
+- **5a.** O link expirou (24 horas) ou o e-mail não chegou → o Pesquisador pede um novo link e recebe resposta neutra; o link antigo deixa de valer (RN-09, RN-14).
 
 ## Exceções
 - **E1 (passo 2).** O e-mail não tem formato válido → o cadastro é recusado e a plataforma indica que o e-mail é inválido; nenhuma conta é criada.
-- **E2 (passo 2).** O e-mail já tem conta → nenhuma conta nova é criada. **O que a plataforma diz é pergunta em aberto.**
-- **E3 (passo 2).** A senha não atende às regras de senha → o cadastro é recusado. **As regras de senha são pergunta em aberto.**
+- **E2 (passo 2).** O e-mail já tem conta → nenhuma conta nova é criada e a tela responde de forma neutra (RN-14). Se a conta ainda não foi confirmada, a plataforma reenvia o link e invalida o anterior (RN-09). Se já foi confirmada, o e-mail enviado diz que já existe uma conta.
+- **E3 (passo 2).** A senha não atende à RN-13 → o cadastro é recusado e a plataforma diz o que falta.
 - **E4 (passo 3).** A plataforma falha ao criar a conta → nenhuma conta parcial fica criada, o Pesquisador é informado e pode tentar de novo. *(proposta minha: confirme)*
-- **E5 (passo 5).** O link é inválido ou expirou → o e-mail não é confirmado e a conta continua sem permitir entrar. **O que acontece depois (reenviar, validade) é pergunta em aberto.**
+- **E5 (passo 5).** O link é inválido ou expirou → o e-mail não é confirmado e a conta continua sem permitir entrar; o Pesquisador segue o fluxo alternativo 5a (RN-09).
 - **E6 (passo 4).** A plataforma falha ao enviar o e-mail → o Pesquisador é informado e pode pedir o envio de novo. *(proposta minha: confirme)*
+- **E7 (passos 2 e 5a).** O limite de reenvio é ultrapassado (pedido de novo link ou cadastro com e-mail já existente, confirmado ou não; 1 por minuto e 5 por hora, por e-mail digitado) → a tela responde de forma neutra e nenhum e-mail é enviado (RN-09, RN-14).
 
 ## Regras de negócio envolvidas
-- RN-09 — Só entra na conta quem confirmou o e-mail (passos 4 a 6)
-- Se "um e-mail, uma conta" ou as regras de senha forem decididas, viram RN novas pela `/regras-negocio`.
+- RN-09 — Só entra na conta quem confirmou o e-mail (passos 4 a 6, 5a, E2 e E7)
+- RN-13 — Senha de no mínimo 10 caracteres (E3)
+- RN-14 — A plataforma não revela quem tem conta (5a, E2 e E7)
+- Se "um e-mail, uma conta" for decidido, vira RN nova pela `/regras-negocio`.
 
 ## Inclui / estende
 - Nenhum.
 
 ## Perguntas em aberto
-- [ ] **E2:** se o e-mail já tem conta, a plataforma avisa isso (mais claro para quem se cadastra) ou responde de forma neutra (não revela quem tem conta)? No login (RF-01 CA-2), a spec já escolheu não revelar.
-- [ ] **E3:** quais são as regras de senha (tamanho mínimo, outros)?
-- [ ] **Passo 6:** depois de confirmar o e-mail, o Pesquisador entra direto ou precisa fazer o UC-02?
+- [x] **E2:** resposta neutra, sem revelar quem tem conta (RN-14, decidido em 2026-12-06).
+- [x] **E3:** mínimo de 10 caracteres e recusa de senhas comuns (RN-13).
+- [x] **Passo 6:** depois de confirmar, o Pesquisador vai para a tela de entrar e faz o UC-02 (RN-09).
 - [x] **Confirmação do e-mail:** decidido em 2026-11-24 (RN-09).
-- [ ] **E5 e RN-09:** por quanto tempo o link vale, e como o Pesquisador pede um novo?
-- [ ] **E2 e RN-09:** se o e-mail já tem uma conta ainda não confirmada, o que acontece?
-- [ ] **Glossário:** "conta" é termo novo; a `/glossario` precisa defini-lo.
+- [x] **E5 e RN-09:** o link vale 24 horas e o novo link é pedido pelo e-mail (RN-09).
+- [x] **E2 e RN-09:** conta não confirmada recebe novo link e o anterior deixa de valer (RN-09).
+- [x] **Glossário:** "conta" está definida no [glossário](../../produto/glossario.md) (2026-12-06).

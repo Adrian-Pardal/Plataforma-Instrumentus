@@ -2,7 +2,7 @@
 titulo: Glossário
 proposito: Dizer o nome oficial de cada conceito do domínio, com definição única e o nome usado no código
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /glossario
 relacionados: [../specs/000-visao-mvp.md, ../adr/0004-plataforma-multi-metodo-instrumentus.md, README.md]
 ---
@@ -19,8 +19,15 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Nome no código:** `Construct` (a confirmar)
 - **Origem:** [ficha do TFA](../metodos/tfa.md); CLAUDE.md §1
 
+### Conta
+- **Definição:** o cadastro de um Pesquisador na plataforma, com e-mail e senha; existe desde o cadastro e só dá entrada depois de o e-mail ser confirmado (RN-09); é dona das suas pesquisas. O Respondente não tem conta.
+- **Exemplo:** a conta que o Pesquisador cria no UC-01 e usa para entrar no UC-02.
+- **Sinônimos proibidos:** perfil, usuário
+- **Nome no código:** `Account` (a confirmar)
+- **Origem:** UC-01, UC-02; RN-02, RN-09; resposta do dono em 2026-12-06
+
 ### Escala
-- **Definição:** o conjunto ordenado de opções em que o respondente indica a sua resposta a um item, cada opção com um valor numérico.
+- **Definição:** o conjunto ordenado de opções em que o respondente indica o seu valor em um item, cada opção com um valor numérico.
 - **Exemplo:** a escala de 5 pontos do TFA, de "discordo totalmente" a "concordo totalmente".
 - **Sinônimos proibidos:** nenhum conhecido
 - **Nome no código:** `Scale` (a confirmar)
@@ -41,7 +48,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** tabela de [docs/metodos](../metodos/README.md), coluna "Versão do instrumento"; resposta do dono em 2026-11-24
 
 ### Item
-- **Definição:** cada afirmação ou pergunta de um instrumento que o respondente responde, com uma resposta dentro da escala.
+- **Definição:** cada afirmação ou pergunta de um instrumento que o respondente responde, com um valor dentro da escala.
 - **Exemplo:** cada um dos 8 itens do questionário do TFA.
 - **Sinônimos proibidos:** pergunta (exceto no nome do método "Perguntas abertas")
 - **Nome no código:** `Item` (a confirmar)
@@ -63,7 +70,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 
 ### Link público
 - **Definição:** o endereço que o pesquisador compartilha e que o respondente abre para responder; só funciona com a pesquisa publicada.
-- **Exemplo:** o link enviado por WhatsApp aos participantes de uma avaliação.
+- **Exemplo:** o link enviado por WhatsApp aos respondentes de uma avaliação.
 - **Sinônimos proibidos:** URL da pesquisa, endereço de coleta
 - **Nome no código:** `PublicLink` (a confirmar)
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03
@@ -90,7 +97,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), resposta do dono (pergunta 4)
 
 ### Pesquisa
-- **Definição:** o que o pesquisador cria e publica: uma ou mais seções, com um link público. Não confundir com "método de pesquisa", que é o Método.
+- **Definição:** o que o pesquisador cria e publica: uma ou mais seções, com um link público. Não confundir com "método de pesquisa", que é o Método. Tem uma ou mais versões (ver Versão da pesquisa).
 - **Exemplo:** uma pesquisa com uma seção TFA e uma seção Likert.
 - **Sinônimos proibidos:** formulário, enquete
 - **Nome no código:** `Survey` (a confirmar)
@@ -106,9 +113,16 @@ Nomes no código: a confirmar quando a stack for decidida.
 ### Respondente
 - **Definição:** quem responde uma pesquisa pelo link público, sem se identificar.
 - **Exemplo:** alguém que recebe o link e responde pelo celular.
-- **Sinônimos proibidos:** participante (ver pergunta 3 em "Perguntas em aberto")
+- **Sinônimos proibidos:** participante (proibido no produto; permitido nas fichas de métodos, ao descrever a literatura original, onde o termo vale para quem participa do estudo)
 - **Nome no código:** `Respondent` (a confirmar)
 - **Origem:** [spec 000](../specs/000-visao-mvp.md); CLAUDE.md §1
+
+### Resposta
+- **Definição:** o conjunto de valores que um Respondente envia de uma vez, numa versão da pesquisa, sem dado que o identifique. Cada envio completo conta como uma resposta.
+- **Exemplo:** "baseado em 12 respostas" quer dizer 12 envios completos.
+- **Sinônimos proibidos:** envio, submissão. "Resposta" não designa o que se marca num item isolado (ver Valor).
+- **Nome no código:** `Response` (a confirmar)
+- **Origem:** RN-01, RN-05, RN-23; resposta do dono em 2026-12-06
 
 ### Resultado
 - **Definição:** tudo que uma seção mostra ao pesquisador a partir das respostas: os escores e o que o método define (como o % favorável), ou o aviso "sem respostas".
@@ -138,6 +152,20 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Nome no código:** `Subscale` (a confirmar)
 - **Origem:** [ficha do alfa de Cronbach](../metodos/alfa-de-cronbach.md); [ficha do TFA](../metodos/tfa.md); resposta do dono em 2026-11-24
 
+### Valor
+- **Definição:** o que o Respondente marca ou escreve em um item, dentro da escala; o valor bruto é guardado como veio (ver Item invertido).
+- **Exemplo:** o 4 marcado num item da escala de 5 pontos.
+- **Sinônimos proibidos:** resposta (para um item isolado), nota
+- **Nome no código:** `ItemValue` (a confirmar)
+- **Origem:** RN-01, RN-24; resposta do dono em 2026-12-06
+
+### Versão da pesquisa
+- **Definição:** cada edição de uma pesquisa; só uma versão publicada por vez recebe respostas e uma versão publicada nunca muda (RN-10). Mudar uma pesquisa publicada cria uma nova versão (RN-11). Não confundir com "versão do instrumento", que é a variante de um método.
+- **Exemplo:** a V1 da pesquisa com TFA e Likert; ao trocar um item, o Pesquisador cria a V2.
+- **Sinônimos proibidos:** revisão, edição
+- **Nome no código:** `SurveyVersion` (a confirmar)
+- **Origem:** resposta do dono em 2026-12-06 (novas versões); RN-10, RN-11, RN-12
+
 ### Versão do instrumento
 - **Definição:** cada variante publicada de um instrumento, que muda os itens ou o momento de aplicação; a versão usada fica guardada em cada resposta.
 - **Exemplo:** a versão prospectiva ou a retrospectiva do TFA; o CES 1.0 ou 2.0.
@@ -149,8 +177,8 @@ Nomes no código: a confirmar quando a stack for decidida.
 Conflitos de nome que o dono ainda não decidiu. Cada um vira termo (ou sinônimo proibido) quando for respondido.
 
 - [x] 1. **Método × instrumento:** decidido em 2026-11-24: são coisas diferentes (ver "Método" e "Instrumento").
-- [ ] 2. **Resposta × envio:** um termo para o valor de um item e outro para o conjunto enviado?
-- [ ] 3. **Respondente × participante:** proibir "participante"? (17 usos, inclusive na ficha do TFA). Os papéis das fichas 360° e Delphi (avaliador, especialista) seriam termos à parte.
+- [x] 2. **Resposta × envio:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver "Resposta" e "Valor").
+- [x] 3. **Respondente × participante:** decidido em 2026-12-06: "participante" é proibido no produto e permitido nas fichas de métodos, ao descrever a literatura original (ver "Respondente"). Os papéis das fichas 360° e Delphi (avaliador, especialista) seguem como termos à parte, se entrarem no produto.
 - [x] 4. **Item × pergunta:** decidido em 2026-11-24: "item" é o termo oficial (ver "Item").
 - [x] 5. **Escore × resultado:** decidido em 2026-11-24: são dois termos (ver "Escore" e "Resultado").
 - [ ] 6. **Fluxo de coleta:** adiado em 2026-11-24. O termo não aparece nos docs nem no MVP; definir quando uma spec precisar.

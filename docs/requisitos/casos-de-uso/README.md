@@ -2,7 +2,7 @@
 titulo: Casos de uso
 proposito: Indexar os casos de uso do MVP (quem faz o quê na plataforma, passo a passo)
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../README.md, ../../specs/000-visao-mvp.md, ../regras-de-negocio.md]
 ---
@@ -12,7 +12,8 @@ relacionados: [../README.md, ../../specs/000-visao-mvp.md, ../regras-de-negocio.
 **Esta pasta responde:** como cada pessoa alcança o seu objetivo na plataforma, passo a passo?
 
 Um arquivo por caso (UC-NN). Lista aprovada em 2026-11-24, a partir da [spec 000](../../specs/000-visao-mvp.md);
-os 8 casos foram aprovados pelo dono em 2026-11-24, ainda com perguntas em aberto em cada um.
+os 8 primeiros casos foram aprovados pelo dono em 2026-11-24, ainda com perguntas em aberto em cada um;
+os UC-09, UC-10 e UC-11 foram acrescentados em 2026-12-06, a aprovar.
 
 | Arquivo | Objetivo | Ator | Status |
 |---|---|---|---|
@@ -25,5 +26,8 @@ os 8 casos foram aprovados pelo dono em 2026-11-24, ainda com perguntas em abert
 | [UC-06-ver-resultados.md](UC-06-ver-resultados.md) | ver resultados | Pesquisador | rascunho |
 | [UC-07-exportar-respostas.md](UC-07-exportar-respostas.md) | exportar respostas | Pesquisador | rascunho |
 | [UC-08-encerrar-pesquisa.md](UC-08-encerrar-pesquisa.md) | encerrar pesquisa | Pesquisador | rascunho |
+| [UC-09-criar-nova-versao.md](UC-09-criar-nova-versao.md) | criar nova versão da pesquisa | Pesquisador | rascunho |
+| [UC-10-pausar-e-retomar.md](UC-10-pausar-e-retomar.md) | pausar e retomar a coleta de uma pesquisa | Pesquisador | rascunho |
+| [UC-11-excluir-rascunho.md](UC-11-excluir-rascunho.md) | excluir uma versão em rascunho | Pesquisador | rascunho |
 
 **Mantida por:** `/casos-de-uso`

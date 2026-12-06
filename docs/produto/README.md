@@ -2,7 +2,7 @@
 titulo: Produto
 proposito: Indexar os documentos que dizem o que é o produto e para quem
 status: vigente
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /entrevista-spec
 relacionados: [../README.md, ../adr/0004-plataforma-multi-metodo-instrumentus.md]
 ---
