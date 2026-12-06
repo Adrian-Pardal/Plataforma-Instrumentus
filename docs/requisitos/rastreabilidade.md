@@ -36,6 +36,7 @@ ficam fora desta matriz: ver [testes-dos-hooks](../help/ferramentas/testes-dos-h
 | RF-02/CA-5 | RN-11 | UC-09 | — | — | — | Sem teste |
 | RF-02/CA-6 | RN-18, RN-19 | UC-03 | — | — | — | Sem teste |
 | RF-02/CA-7 | RN-19, RN-10 | UC-03 | — | — | — | Sem teste |
+| RF-02/CA-8 | RN-10 | UC-11 | — | — | — | Sem teste |
 | RF-03/CA-1 | RN-01 | UC-05 | — | — | — | Sem teste |
 | RF-03/CA-2 | RN-06 | UC-05 | — | — | — | Sem teste |
 | RF-03/CA-3 | RN-05 | UC-05 | — | — | — | Sem teste |
@@ -63,7 +64,7 @@ ficam fora desta matriz: ver [testes-dos-hooks](../help/ferramentas/testes-dos-h
 | RF-07/CA-7 | RN-22 | UC-07 | — | — | — | Sem teste |
 
 ## Requisitos sem teste
-Os 40 critérios da tabela acima: nenhum tem CT nem teste previsto. Os CT nascem depois do plano de cada feature
+Os 41 critérios da tabela acima: nenhum tem CT nem teste previsto. Os CT nascem depois do plano de cada feature
 (`/casos-de-teste`).
 
 ## Testes sem requisito
@@ -76,5 +77,5 @@ Todas as 24 (RN-01 a RN-24): o campo "Aplicada em" de cada uma está "a preenche
 Regras ou casos de uso sem critério de aceite na spec 000 (a spec é do dono; esta matriz só aponta):
 - **RF-06/CA-1:** critério de método (fichas), sem UC nem RN ligados; registrado com "—".
 
-Fechadas em 2026-12-06, com os CA RF-01/CA-7 e CA-8 (RN-16), RF-02/CA-7 (RN-19), RF-03/CA-8 (UC-10), RF-04/CA-6 e CA-7
+Fechadas em 2026-12-06, com os CA RF-01/CA-7 e CA-8 (RN-16), RF-02/CA-7 (RN-19), RF-02/CA-8 (UC-11), RF-03/CA-8 (UC-10), RF-04/CA-6 e CA-7
 (encerrar) e RF-07/CA-7 (RN-22).

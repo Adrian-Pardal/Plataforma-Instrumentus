@@ -27,6 +27,7 @@ rectangle "Plataforma Instrumentus" {
   usecase "UC-08 Encerrar pesquisa" as UC08
   usecase "UC-09 Criar nova versão da pesquisa" as UC09
   usecase "UC-10 Pausar e retomar pesquisa" as UC10
+  usecase "UC-11 Excluir versão em rascunho" as UC11
 }
 Pesquisador -- UC01
 Pesquisador -- UC02
@@ -38,5 +39,6 @@ Pesquisador -- UC07
 Pesquisador -- UC08
 Pesquisador -- UC09
 Pesquisador -- UC10
+Pesquisador -- UC11
 @enduml
 ```

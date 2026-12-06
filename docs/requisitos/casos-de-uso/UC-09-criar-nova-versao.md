@@ -43,4 +43,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - [x] **E3:** um rascunho por vez, mesmo com a atual coletando (RN-11).
 - [x] Criar a partir de uma versão encerrada vale (RN-11); por isso a antiga E4 deixou de existir.
 - [x] Identificação das versões: número automático V1, V2... (RN-11).
-- [x] Descartar um rascunho: vale, pois a RN-10 permite excluir versão ainda não publicada.
+- [x] Descartar um rascunho: vale, pois a RN-10 permite excluir versão ainda não publicada (ver UC-11).

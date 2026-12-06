@@ -43,4 +43,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - [x] **E1:** aviso "sem respostas", sem arquivo (RN-24).
 - [x] Formato e conteúdo: CSV com valores brutos, sem escores (RN-24).
 - [x] Exportar com a pesquisa aberta: pode, a qualquer momento (RN-22).
-- [x] **CSV:** textos que começam com `=`, `+`, `-` ou `@` são neutralizados com um apóstrofo (RN-24, decidido em 2026-12-06).
+- [x] **CSV:** textos que começam com `=`, `+`, `-`, `@`, tabulação ou retorno de carro são neutralizados com um apóstrofo (RN-24, decidido em 2026-12-06).

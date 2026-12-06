@@ -15,7 +15,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 ### RN-01 — Resposta anônima
 - **Enunciado:** a resposta de um respondente não guarda nenhum dado que o identifique, e nenhuma exportação o revela. Dado que identifica é qualquer um que permita descobrir quem respondeu, como nome, e-mail ou endereço de rede (IP).
 - **Motivo:** a plataforma promete respostas anônimas (CLAUDE.md §1); sem isso o respondente pode não responder com sinceridade.
-- **Valem:** uma resposta guardada só com os valores dos itens e a seção a que pertencem.
+- **Valem:** uma resposta guardada só com os valores dos itens e a seção a que pertencem; o marcador do navegador (RN-05) não é guardado junto dela.
 - **Não valem:** uma resposta guardada junto com o nome, o e-mail ou o IP do respondente.
 - **Exceções:** nenhuma decidida. Métodos que ligam respostas da mesma pessoa (pré e pós, Delphi) estão fora do MVP; a decisão está em [anonimato-e-ligacao-de-respostas.md](anonimato-e-ligacao-de-respostas.md).
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03 CA-1 e RF-07 CA-3; CLAUDE.md §1; resposta do dono em 2026-11-24
@@ -57,7 +57,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-05 — Limite leve de respostas por navegador
-- **Enunciado:** um navegador que já enviou resposta a uma pesquisa não gera nova resposta contada nessa pesquisa; o respondente é avisado. O navegador é reconhecido só por um marcador aleatório guardado nele mesmo, sem IP nem dado pessoal (RN-01).
+- **Enunciado:** um navegador que já enviou resposta a uma pesquisa não gera nova resposta contada nessa pesquisa; o respondente é avisado. O navegador é reconhecido só por um marcador aleatório guardado nele mesmo, sem IP nem dado pessoal (RN-01). A plataforma guarda o marcador numa lista à parte, por versão, só para conferir "já respondeu"; ele não fica ligado ao conteúdo da resposta e nunca é exportado.
 - **Motivo:** reduzir o envio repetido, por erro ou de propósito, sem identificar ninguém.
 - **Valem:** o mesmo navegador abre o link de novo e vê o aviso, sem nova resposta contada.
 - **Não valem:** o mesmo navegador envia a mesma pesquisa duas vezes e as duas contam; reconhecer o navegador pelo IP.
@@ -101,10 +101,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-09 — Só entra na conta quem confirmou o e-mail
-- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14). Os pedidos de novo link são limitados a 1 por minuto e 5 por hora por e-mail digitado, tenha conta ou não.
+- **Enunciado:** um pesquisador só entra na conta depois de confirmar o e-mail do cadastro. O link de confirmação vale 24 horas. Abrir o link só confirma o e-mail; o pesquisador entra depois, pelo UC-02. Um novo link invalida o anterior. O pedido de novo link e o cadastro com uma conta ainda não confirmada reenviam o link, com resposta neutra (RN-14). Os pedidos de novo link e os cadastros repetidos de conta não confirmada dividem o mesmo limite: 1 por minuto e 5 por hora por e-mail digitado, tenha conta ou não.
 - **Motivo:** garantir que o e-mail pertence a quem se cadastrou, já que ele identifica o dono das pesquisas (RN-02).
 - **Valem:** o pesquisador abre o link em até 24 horas e depois entra com e-mail e senha; pede novo link e recebe outro, e o antigo deixa de valer.
-- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído; mais de 5 pedidos de novo link em uma hora.
+- **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído; mais de 5 pedidos de novo link ou cadastros repetidos em uma hora.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-11-24 (cadastro)
 - **Aplicada em:** a preencher na implementação
@@ -116,8 +116,8 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Motivo:** as respostas precisam bater com os itens que foram mostrados; mudar o instrumento no meio da coleta invalida o cálculo por construto (RN-03, RN-04). Para mudar, o Pesquisador cria uma nova versão (RN-11).
 - **Valem:** editar ou excluir uma versão ainda não publicada; encerrar uma versão publicada; criar nova versão a partir de uma publicada.
 - **Não valem:** editar seção, adicionar seção, remover seção ou excluir uma versão já publicada, pausada ou encerrada.
-- **Exceções:** nenhuma decidida.
-- **Origem:** resposta do dono em 2026-12-06 (editar ou excluir uma pesquisa; novas versões)
+- **Exceções:** nenhuma decidida. Excluir o rascunho que é a única versão de uma pesquisa nunca publicada exclui a pesquisa inteira (UC-11).
+- **Origem:** resposta do dono em 2026-12-06 (editar ou excluir uma pesquisa; novas versões; excluir rascunho)
 - **Aplicada em:** a preencher na implementação
 - **Testes:** a preencher
 - **Status:** Vigente
@@ -156,7 +156,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-14 — A plataforma não revela quem tem conta
-- **Enunciado:** nenhuma tela revela se um e-mail tem conta: o login errado, o login de conta não confirmada, o cadastro com e-mail já existente, o pedido de novo link de confirmação e o bloqueio por tentativas (RN-15) recebem resposta neutra. O aviso real vai por e-mail.
+- **Enunciado:** nenhuma tela revela se um e-mail tem conta: o login errado, o login de conta não confirmada, o cadastro com e-mail já existente, o pedido de novo link de confirmação e o bloqueio por tentativas (RN-15) recebem resposta neutra. O aviso real do cadastro com e-mail já existente vai por e-mail; o bloqueio por tentativas não envia e-mail.
 - **Motivo:** impedir que alguém descubra quem tem conta (RF-01 CA-2).
 - **Valem:** "se o e-mail for válido, enviamos instruções" no cadastro com e-mail existente; a mesma mensagem de login errado para e-mail sem conta, senha errada e conta não confirmada.
 - **Não valem:** "e-mail já cadastrado" ou "confirme o seu e-mail" na tela; uma mensagem de bloqueio que só aparece para e-mails com conta.
@@ -171,7 +171,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Motivo:** barrar a adivinhação de senha sem revelar quem tem conta.
 - **Valem:** a 6ª tentativa dentro dos 15 minutos é recusada, mesmo com a senha certa; o mesmo bloqueio para um e-mail sem conta.
 - **Não valem:** bloquear sem aviso por tempo indeterminado; bloquear só e-mails que têm conta.
-- **Exceções:** nenhuma decidida.
+- **Exceções:** nenhuma decidida. Limitação conhecida: alguém pode bloquear de propósito, por 15 minutos, a entrada de um e-mail que não é o dele (ver pergunta em aberto).
 - **Origem:** resposta do dono em 2026-12-06 (limite de tentativas; bloqueio neutro)
 - **Aplicada em:** a preencher na implementação
 - **Testes:** a preencher
@@ -266,10 +266,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-24 — Exportação em CSV com respostas brutas, por versão
-- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por resposta, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão. Não inclui escores nem dado que identifique o respondente (RN-01). Valores de texto que começam com `=`, `+`, `-` ou `@` saem com um apóstrofo à frente, para não serem executados como fórmula na planilha; a documentação da exportação avisa que o texto muda em um caractere. Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
+- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por resposta, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão (coluna "versão", com o número da versão da pesquisa: V1, V2…). Não inclui escores nem dado que identifique o respondente (RN-01). Valores de texto que começam com `=`, `+`, `-`, `@`, tabulação ou retorno de carro saem com um apóstrofo à frente, para não serem executados como fórmula na planilha; a documentação da exportação avisa que o texto muda em um caractere. Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
 - **Motivo:** abre em qualquer planilha, serve para análise externa e para conferir os cálculos.
 - **Valem:** CSV com os valores que o respondente marcou, uma linha por resposta.
-- **Não valem:** arquivo com escores calculados; arquivo vazio de uma versão sem respostas; qualquer coluna que identifique o respondente; texto exportado que começa com `=` sem neutralização.
+- **Não valem:** arquivo com escores calculados; arquivo vazio de uma versão sem respostas; qualquer coluna que identifique o respondente; texto exportado que começa com `=`, `+`, `-`, `@`, tabulação ou retorno de carro sem neutralização.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (formato e conteúdo da exportação; exportar versão sem respostas)
 - **Aplicada em:** a preencher na implementação
@@ -286,6 +286,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [x] **RN-09:** decidido em 2026-12-06: pede-se novo link pelo e-mail, com resposta neutra (ver RN-09, RN-14).
 - [x] **RN-09:** decidido em 2026-12-06: e-mail já cadastrado recebe resposta neutra; conta não confirmada recebe novo link (ver RN-09, RN-14).
 - [x] **RN-09:** decidido em 2026-12-06: 1 pedido por minuto e 5 por hora por e-mail digitado (ver RN-09).
+- [x] **RN-10:** decidido em 2026-12-06: rascunho se exclui com confirmação; o da V1 de uma pesquisa nunca publicada exclui a pesquisa inteira (ver UC-11).
 - [ ] **RN-10:** um pedido de exclusão de dados de um respondente (LGPD) conflita com o congelamento da versão publicada?
 - [x] **RN-11:** decidido em 2026-12-06: vale criar nova versão a partir de uma versão encerrada (ver RN-11).
 - [x] **RN-11:** decidido em 2026-12-06: um rascunho de nova versão por vez, mesmo enquanto a atual coleta; versões numeradas V1, V2... (ver RN-11).
@@ -293,4 +294,8 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [x] **RN-12:** decidido em 2026-12-06: a visão combinada entra no MVP.
 - [x] **RN-12:** decidido em 2026-12-06: seção idêntica exige também os mesmos valores nos campos adaptáveis (ver RN-12).
 - [x] **RN-24:** decidido em 2026-12-06: textos que começam com `=`, `+`, `-` ou `@` são neutralizados com um apóstrofo no CSV (ver RN-24).
+- [x] **RN-24:** decidido em 2026-12-06: tabulação e retorno de carro entram na lista de neutralização; conferir a lista na OWASP ao implementar (ver RN-24).
+- [x] **RN-09:** decidido em 2026-12-06: o cadastro repetido divide o limite do pedido de novo link (ver RN-09).
+- [x] **RN-05:** decidido em 2026-12-06: o marcador fica numa lista à parte, nunca ligado à resposta nem exportado (ver RN-05).
+- [ ] **RN-15:** vale limitar também por origem da tentativa, para impedir que alguém bloqueie a conta de outra pessoa de propósito? Decidir com a stack, sem guardar IP (RN-05).
 - [x] **Termos:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver [glossário](../produto/glossario.md)).

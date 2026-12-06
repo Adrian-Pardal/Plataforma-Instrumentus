@@ -22,7 +22,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 3. A plataforma mostra as seções da pesquisa, em celular ou computador, com o aviso de tradução não validada quando houver (RN-08).
 4. O Respondente responde os itens obrigatórios de cada seção e, se quiser, os opcionais, sem se identificar (RN-20).
 5. O Respondente envia as respostas.
-6. A plataforma guarda a resposta sem dado que o identifique (RN-01) e informa que a resposta foi enviada, mostrando a mensagem final da pesquisa (RN-21).
+6. A plataforma guarda a resposta sem dado que o identifique (RN-01), registra à parte que aquele navegador respondeu (RN-05) e informa que a resposta foi enviada, mostrando a mensagem final da pesquisa (RN-21).
 
 ## Fluxos alternativos
 - Não há "salvar e continuar depois": nada é guardado até o envio.

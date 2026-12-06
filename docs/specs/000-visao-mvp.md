@@ -64,6 +64,7 @@ permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisado
 - **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada, pausada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
 - **CA-6 (erro)** — Dado um título vazio ou uma 11ª seção, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-18, RN-19).
 - **CA-7 (sucesso)** — Dado uma versão em rascunho com várias seções, Quando o pesquisador as reordena, Então a nova ordem é guardada; numa versão já publicada a reordenação é recusada (RN-19, RN-10).
+- **CA-8 (sucesso)** — Dado uma versão em rascunho, Quando o pesquisador a exclui e confirma, Então ela é excluída; se era a única versão de uma pesquisa nunca publicada, a pesquisa inteira é excluída; as versões publicadas, pausadas ou encerradas e as suas respostas ficam intactas (RN-10).
 
 ### RF-03 — Publicar e coletar respostas anônimas
 O pesquisador publica a pesquisa e compartilha o link, e pode pausar e retomar a coleta; o respondente responde sem se
@@ -114,7 +115,7 @@ O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 - **CA-3 (abuso)** — Dado qualquer exportação, Então o arquivo não contém dado que identifique o respondente.
 - **CA-4 (erro)** — Dado uma versão sem respostas, Quando o pesquisador exporta, Então vê o aviso "sem respostas" e nenhum arquivo é gerado (RN-24).
 - **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por resposta, os valores brutos de cada item e nenhum escore (RN-24).
-- **CA-6 (abuso)** — Dado um valor de texto que começa com `=`, `+`, `-` ou `@`, Quando o pesquisador exporta, Então o CSV o traz com um apóstrofo à frente (RN-24).
+- **CA-6 (abuso)** — Dado um valor de texto que começa com `=`, `+`, `-`, `@`, tabulação ou retorno de carro, Quando o pesquisador exporta, Então o CSV o traz com um apóstrofo à frente (RN-24).
 - **CA-7 (sucesso)** — Dado uma versão com a coleta em andamento ou já encerrada, Quando o pesquisador exporta, Então recebe as respostas já coletadas (RN-22).
 
 ## Regras de negócio
@@ -125,7 +126,7 @@ uma regra a citam (RN-xx); a ligação de todos eles com as regras e os casos de
 ## Requisitos não funcionais
 - A página de resposta funciona em celular e computador. O pesquisador usa só computador nesta versão.
 - Privacidade: resposta anônima; dados pessoais só do pesquisador (e-mail, senha).
-- A plataforma envia e-mail (confirmação de cadastro). Como enviar vira ADR quando a stack for decidida.
+- A plataforma envia e-mail em três casos: confirmação de cadastro, novo link de confirmação e aviso de cadastro com e-mail já existente (RN-09, RN-14). O bloqueio por tentativas (RN-15) não envia e-mail. Como enviar vira ADR quando a stack for decidida.
 - Demais metas (desempenho, volume, acessibilidade, retenção): em "Perguntas em aberto".
 
 ## Casos de abuso
