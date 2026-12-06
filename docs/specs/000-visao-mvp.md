@@ -110,12 +110,9 @@ O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 - **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por envio, os valores brutos de cada item e nenhum escore (RN-24).
 
 ## Regras de negócio
-Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Esta spec usa as regras
-RN-01 (resposta anônima), RN-02 (acesso só às próprias pesquisas), RN-03 (seção calcula só pelo seu método),
-RN-04 (adaptação limitada do modelo), RN-05 (limite leve por navegador), RN-06 (só pesquisa publicada recebe
-respostas), RN-07 (pesquisa sem seção não se publica), RN-08 (instrumento traduzido sem validação é sinalizado) e
-RN-09 (só entra na conta quem confirmou o e-mail). Regras de um método ficam na ficha dele; o TFA, por
-construto e sem escore único, está na [ficha do TFA](../metodos/tfa.md).
+Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Cada critério de aceite acima aponta
+a regra que o motiva (RN-xx); a lista completa, com enunciado e exemplos, fica só no catálogo. Regras de um método
+ficam na ficha dele; o TFA, por construto e sem escore único, está na [ficha do TFA](../metodos/tfa.md).
 
 ## Requisitos não funcionais
 - A página de resposta funciona em celular e computador. O pesquisador usa só computador nesta versão.
