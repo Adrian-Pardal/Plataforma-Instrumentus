@@ -83,6 +83,7 @@ O pesquisador vê, por versão e por seção, o resultado calculado conforme o m
 - **CA-2 (erro)** — Dado uma pesquisa sem respostas, Quando abre os resultados, Então vê o aviso "sem respostas" e nenhum cálculo quebra.
 - **CA-3 (sucesso)** — Dado uma pesquisa com duas versões que têm respostas, Quando o pesquisador abre os resultados de uma versão, Então vê só as respostas dela (RN-12).
 - **CA-4 (sucesso)** — Dado uma seção idêntica nas duas versões (mesmos itens, escala e cálculo), Quando o pesquisador pede a visão combinada, Então o resultado junta as respostas das duas versões; uma seção alterada aparece só por versão (RN-12).
+- **CA-5 (sucesso)** — Dado uma versão com a coleta em andamento, Quando o pesquisador abre os resultados, Então vê o resultado parcial de cada seção com "baseado em N respostas" (RN-22, RN-23).
 
 ### RF-05 — Várias seções por pesquisa
 Uma pesquisa pode combinar métodos diferentes; cada seção calcula pelo seu método, sem misturar escores entre seções.
@@ -99,12 +100,14 @@ abertas; AIM/IAM/FIM e SUS. Cada um segue a sua ficha em docs/metodos/.
 - **CA-2 (aviso)** — Dado uma seção cujos itens são tradução sem validação (o TFA, no MVP), Quando o pesquisador a monta ou o respondente a responde, Então o aviso de tradução não validada aparece aos dois (RN-08).
 
 ### RF-07 — Exportar respostas
-O pesquisador baixa as respostas de uma pesquisa em planilha.
+O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado uma pesquisa com respostas, Quando o pesquisador exporta, Então recebe um arquivo com todas elas.
 - **CA-2 (abuso)** — Dado a pesquisa de outro pesquisador, Quando alguém tenta exportá-la, Então o acesso é negado.
 - **CA-3 (abuso)** — Dado qualquer exportação, Então o arquivo não contém dado que identifique o respondente.
+- **CA-4 (erro)** — Dado uma versão sem respostas, Quando o pesquisador exporta, Então vê o aviso "sem respostas" e nenhum arquivo é gerado (RN-24).
+- **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por envio, os valores brutos de cada item e nenhum escore (RN-24).
 
 ## Regras de negócio
 Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Esta spec usa as regras
@@ -154,6 +157,6 @@ passam, **e (b)** uma pessoa real monta uma pesquisa, publica o link, recebe res
 - [x] Recuperar senha: decidido em 2026-11-24: entra como feature própria do roadmap (1a), logo depois da conta; fora das 7 features do MVP inicial.
 - [x] Sair da conta: decidido em 2026-12-06: existe, e a sessão dura 7 dias de inatividade (RN-16).
 - [x] Editar ou excluir uma pesquisa: decidido em 2026-12-06: antes de publicar pode; versão publicada fica congelada (RN-10); mudar gera nova versão (RN-11); resultado por versão, com visão combinada de seções iguais (RN-12).
-- [ ] Formato da exportação (CSV ou outro) e o que ela inclui.
+- [x] Formato da exportação: decidido em 2026-12-06: CSV com respostas brutas, por versão, sem escores (RN-24).
 - [ ] Metas de desempenho, volume por pesquisa e acessibilidade.
 - [ ] Anonimato e ligação de respostas: decidir antes do primeiro método que liga respostas (fora do MVP).

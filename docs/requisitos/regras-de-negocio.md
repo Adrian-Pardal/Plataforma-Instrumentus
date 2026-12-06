@@ -243,6 +243,39 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Testes:** a preencher
 - **Status:** Vigente
 
+### RN-22 — Resultados e exportação a qualquer momento
+- **Enunciado:** o Pesquisador vê resultados e exporta as respostas de uma versão sua publicada, pausada ou encerrada, inclusive com a coleta em andamento.
+- **Motivo:** acompanhar a coleta; depois de encerrar, os dados continuam acessíveis.
+- **Valem:** ver resultados parciais; exportar uma versão encerrada.
+- **Não valem:** exigir encerrar para ver resultados; ver ou exportar versão de outro Pesquisador (RN-02).
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (quando ver resultados e exportar)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-23 — O resultado mostra quantas respostas o calculam
+- **Enunciado:** a seção com ao menos 1 resposta é calculada e mostra "baseado em N respostas". Sem nenhuma resposta, mostra "sem respostas" e não calcula.
+- **Motivo:** o Pesquisador julga o peso do número; resultado parcial não pode parecer definitivo.
+- **Valem:** "baseado em 2 respostas" com o escore calculado; "sem respostas" quando não há nenhuma.
+- **Não valem:** esconder o N; calcular uma seção sem respostas.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (poucas respostas)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-24 — Exportação em CSV com respostas brutas, por versão
+- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por envio, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão. Não inclui escores nem dado que identifique o respondente (RN-01). Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
+- **Motivo:** abre em qualquer planilha, serve para análise externa e para conferir os cálculos.
+- **Valem:** CSV com os valores que o respondente marcou, uma linha por envio.
+- **Não valem:** arquivo com escores calculados; arquivo vazio de uma versão sem respostas; qualquer coluna que identifique o respondente.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (formato e conteúdo da exportação; exportar versão sem respostas)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
 ## Perguntas em aberto
 - [x] **RN-01:** decidido em 2026-11-24: o IP também é dado que identifica (ver RN-01).
 - [x] **RN-05:** decidido em 2026-11-24: só um marcador no próprio navegador, sem IP (ver RN-05).
@@ -259,4 +292,5 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [ ] **RN-11:** há limite de versões por pesquisa?
 - [x] **RN-12:** decidido em 2026-12-06: a visão combinada entra no MVP.
 - [ ] **RN-12:** o que conta como seção "idêntica" quando só um campo adaptável muda (RN-04)?
+- [ ] **RN-24:** textos que começam com `=`, `+`, `-` ou `@` devem ser neutralizados no CSV (por exemplo, com um apóstrofo à frente) para não serem executados como fórmula na planilha? (recomendação: sim)
 - [ ] **Termos:** as RN-01 e RN-05 usam "resposta" para o envio completo. A decisão sobre "resposta × envio" está nas perguntas do [glossário](../produto/glossario.md).

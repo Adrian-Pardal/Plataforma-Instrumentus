@@ -41,6 +41,6 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - Nenhum.
 
 ## Perguntas em aberto
-- [ ] Depois de encerrada, o Pesquisador continua vendo resultados (UC-06) e exportando respostas (UC-07)?
+- [x] Depois de encerrada, o Pesquisador continua vendo resultados (UC-06) e exportando respostas (UC-07): sim (RN-22).
 - [x] O encerramento não se desfaz; para voltar a coletar, cria-se nova versão (UC-09, RN-11).
 - [x] **E1 e E2:** recusa com aviso, nada muda (decidido em 2026-12-06).
