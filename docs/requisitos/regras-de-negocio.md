@@ -68,10 +68,10 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-06 — Só pesquisa publicada recebe respostas
-- **Enunciado:** só uma pesquisa publicada e não encerrada aceita respostas.
+- **Enunciado:** só uma versão publicada (nem pausada, nem encerrada) aceita respostas.
 - **Motivo:** o pesquisador controla quando a coleta começa e termina.
 - **Valem:** enviar uma resposta a uma pesquisa publicada.
-- **Não valem:** enviar resposta a uma pesquisa ainda não publicada ou já encerrada.
+- **Não valem:** enviar resposta a uma pesquisa ainda não publicada, pausada (RN-17) ou já encerrada.
 - **Exceções:** nenhuma decidida.
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03 CA-2
 - **Aplicada em:** a preencher na implementação
@@ -115,7 +115,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Enunciado:** depois de publicada, uma versão da pesquisa não pode ter seções alteradas, adicionadas ou removidas, nem ser excluída.
 - **Motivo:** as respostas precisam bater com os itens que foram mostrados; mudar o instrumento no meio da coleta invalida o cálculo por construto (RN-03, RN-04). Para mudar, o Pesquisador cria uma nova versão (RN-11).
 - **Valem:** editar ou excluir uma versão ainda não publicada; encerrar uma versão publicada; criar nova versão a partir de uma publicada.
-- **Não valem:** editar seção, adicionar seção, remover seção ou excluir uma versão já publicada ou encerrada.
+- **Não valem:** editar seção, adicionar seção, remover seção ou excluir uma versão já publicada, pausada ou encerrada.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (editar ou excluir uma pesquisa; novas versões)
 - **Aplicada em:** a preencher na implementação
@@ -123,7 +123,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-11 — Editar uma pesquisa publicada gera nova versão
-- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada ou encerrada cria uma nova versão, que começa como cópia da versão mais recente e é editável até ser publicada. As versões são numeradas pela plataforma em sequência (V1, V2...). Só pode existir um rascunho de nova versão por vez. Ao publicar a nova versão, a anterior é encerrada (se ainda estava publicada) e o link público continua o mesmo, mostrando a nova versão.
+- **Enunciado:** o Pesquisador que quer mudar uma pesquisa publicada, pausada ou encerrada cria uma nova versão, que começa como cópia da versão mais recente e é editável até ser publicada. As versões são numeradas pela plataforma em sequência (V1, V2...). Só pode existir um rascunho de nova versão por vez. Ao publicar a nova versão, a anterior é encerrada (se ainda estava publicada ou pausada) e o link público continua o mesmo, mostrando a nova versão.
 - **Motivo:** mudar a pesquisa sem perder as respostas já coletadas; só uma versão recebe respostas por vez (RN-06).
 - **Valem:** publicar a V2 → a V1 encerra, o link é o mesmo e as novas respostas vão para a V2.
 - **Não valem:** duas versões da mesma pesquisa recebendo respostas ao mesmo tempo; dois rascunhos de nova versão ao mesmo tempo; apagar ou alterar as respostas da V1 ao criar ou publicar a V2.
@@ -184,6 +184,39 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Não valem:** continuar dentro depois de 7 dias de inatividade ou depois de sair.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (sair da conta e duração da sessão)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-17 — Pausar e retomar uma versão publicada
+- **Enunciado:** o Pesquisador pode pausar uma versão publicada e retomá-la depois. Pausada, a versão não aceita respostas, o link mostra "esta pesquisa está temporariamente indisponível" e a versão continua congelada (RN-10). Retomar devolve a versão a publicada, com o mesmo link e as respostas já coletadas intactas. Uma versão pausada pode ser encerrada, e publicar uma nova versão encerra a pausada (RN-11).
+- **Motivo:** controlar a coleta sem encerrá-la de vez.
+- **Valem:** pausar uma versão publicada; retomar uma pausada; encerrar uma pausada.
+- **Não valem:** pausar um rascunho ou uma versão encerrada; retomar uma versão encerrada; editar uma versão pausada.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (despublicar sem encerrar)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-18 — Pesquisa tem título e descrição
+- **Enunciado:** toda versão tem título obrigatório (até 120 caracteres) e descrição opcional (até 1.000 caracteres), mostrados ao Respondente.
+- **Motivo:** o Pesquisador identifica a pesquisa na lista e o Respondente sabe do que se trata.
+- **Valem:** título de 1 a 120 caracteres; descrição vazia ou de até 1.000 caracteres.
+- **Não valem:** título vazio ou com mais de 120 caracteres; descrição com mais de 1.000.
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (dados próprios da pesquisa)
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
+### RN-19 — Até 10 seções por versão
+- **Enunciado:** uma versão tem de 1 a 10 seções (o mínimo de 1 vem da RN-07). Antes de publicar, o Pesquisador pode reordenar as seções.
+- **Motivo:** questionários enormes cansam o Respondente e prejudicam a taxa de resposta.
+- **Valem:** versão com 10 seções; reordenar um rascunho.
+- **Não valem:** adicionar a 11ª seção; reordenar uma versão já publicada (RN-10).
+- **Exceções:** nenhuma decidida.
+- **Origem:** resposta do dono em 2026-12-06 (reordenar e limite de seções)
 - **Aplicada em:** a preencher na implementação
 - **Testes:** a preencher
 - **Status:** Vigente

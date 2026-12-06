@@ -60,16 +60,18 @@ permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisado
 - **CA-3 (erro)** — Dado uma pesquisa sem nenhuma seção, Quando tenta publicar, Então a publicação é recusada.
 - **CA-4 (erro)** — Dado uma versão já publicada, Quando o pesquisador tenta alterar, adicionar ou remover uma seção, ou excluí-la, Então a ação é recusada (RN-10).
 - **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
+- **CA-6 (erro)** — Dado um título vazio ou uma 11ª seção, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-18, RN-19).
 
 ### RF-03 — Publicar e coletar respostas anônimas
-O pesquisador publica a pesquisa e compartilha o link; o respondente responde sem se identificar, no celular ou no
-computador.
+O pesquisador publica a pesquisa e compartilha o link, e pode pausar e retomar a coleta; o respondente responde sem se
+identificar, no celular ou no computador.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado uma pesquisa publicada, Quando o respondente envia, Então a resposta é guardada sem dado que o identifique.
 - **CA-2 (erro)** — Dado uma pesquisa não publicada ou encerrada, Quando alguém abre o link, Então não consegue responder.
 - **CA-3 (abuso)** — Dado um navegador que já respondeu, Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
 - **CA-4 (sucesso)** — Dado uma nova versão, Quando o pesquisador a publica, Então a versão anterior é encerrada e o mesmo link passa a mostrar a nova (RN-11).
+- **CA-5 (sucesso)** — Dado uma versão pausada, Quando alguém abre o link, Então vê o aviso de indisponível e não responde; ao retomar, o mesmo link volta a aceitar respostas (RN-17).
 
 ### RF-04 — Resultados e encerramento
 O pesquisador vê, por versão e por seção, o resultado calculado conforme o método, e encerra a pesquisa.
