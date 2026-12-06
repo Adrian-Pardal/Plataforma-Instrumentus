@@ -2,7 +2,7 @@
 titulo: UC-05 — Responder pesquisa
 proposito: Descrever como o Respondente responde uma pesquisa pelo link público, sem se identificar
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-04-publicar-pesquisa.md]
 ---
@@ -19,10 +19,10 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Fluxo principal
 1. O Respondente abre o link público.
 2. A plataforma confere que a pesquisa está publicada, nem pausada nem encerrada (RN-06) e que aquele navegador ainda não respondeu (RN-05).
-3. A plataforma mostra as seções da pesquisa, em celular ou computador.
+3. A plataforma mostra as seções da pesquisa, em celular ou computador, com o aviso de tradução não validada quando houver (RN-08).
 4. O Respondente responde os itens obrigatórios de cada seção e, se quiser, os opcionais, sem se identificar (RN-20).
 5. O Respondente envia as respostas.
-6. A plataforma guarda a resposta sem dado que o identifique (RN-01) e informa que o envio foi concluído, mostrando a mensagem final da pesquisa (RN-21).
+6. A plataforma guarda a resposta sem dado que o identifique (RN-01) e informa que a resposta foi enviada, mostrando a mensagem final da pesquisa (RN-21).
 
 ## Fluxos alternativos
 - Não há "salvar e continuar depois": nada é guardado até o envio.
@@ -39,6 +39,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-01 — Resposta anônima (passos 4 e 6)
 - RN-05 — Limite leve de respostas por navegador (passo 2, E2 e E3)
 - RN-06 — Só pesquisa publicada recebe respostas (passo 2, E1 e E4)
+- RN-08 — Instrumento traduzido sem validação é sinalizado (passo 3)
 - RN-17 — Pausar e retomar uma versão publicada (E1)
 - RN-20 — Itens obrigatórios, exceto onde o método permitir (passo 4 e E5)
 - RN-21 — Mensagem final da pesquisa (passo 6)

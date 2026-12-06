@@ -53,7 +53,7 @@ ficam fora desta matriz: ver [testes-dos-hooks](../help/ferramentas/testes-dos-h
 | RF-04/CA-7 | — | UC-08 | — | — | — | Sem teste |
 | RF-05/CA-1 | RN-03 | UC-03, UC-06 | — | — | — | Sem teste |
 | RF-06/CA-1 | — | — | — | — | — | Sem teste |
-| RF-06/CA-2 | RN-08 | — | — | — | — | Sem teste |
+| RF-06/CA-2 | RN-08 | UC-03, UC-05 | — | — | — | Sem teste |
 | RF-07/CA-1 | — | UC-07 | — | — | — | Sem teste |
 | RF-07/CA-2 | RN-02 | UC-07 | — | — | — | Sem teste |
 | RF-07/CA-3 | RN-01 | UC-07 | — | — | — | Sem teste |

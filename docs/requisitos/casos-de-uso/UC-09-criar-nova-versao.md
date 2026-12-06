@@ -27,7 +27,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 
 ## Exceções
 - **E1 (passo 2).** A pesquisa é de outro Pesquisador → acesso negado (RN-02).
-- **E2 (passo 2).** A pesquisa não tem versão publicada nem encerrada → ainda é só rascunho; o Pesquisador a edita diretamente (RN-10).
+- **E2 (passo 2).** A pesquisa não tem versão publicada, pausada nem encerrada → ainda é só rascunho; o Pesquisador a edita diretamente (RN-10).
 - **E3 (passo 2).** Já existe um rascunho de nova versão → a criação é recusada e o Pesquisador continua o rascunho existente (RN-11).
 - **E5 (passo 3).** A plataforma falha ao criar → nenhuma versão parcial é guardada, o Pesquisador é informado e pode tentar de novo. *(proposta minha)*
 

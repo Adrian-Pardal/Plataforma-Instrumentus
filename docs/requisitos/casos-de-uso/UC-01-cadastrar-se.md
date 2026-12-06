@@ -2,7 +2,7 @@
 titulo: UC-01 — Cadastrar-se
 proposito: Descrever como o Pesquisador cria a sua conta
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md]
 ---

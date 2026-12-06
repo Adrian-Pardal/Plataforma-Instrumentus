@@ -2,7 +2,7 @@
 titulo: UC-03 — Montar pesquisa
 proposito: Descrever como o Pesquisador cria uma pesquisa com seções a partir de modelos de métodos
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-02-entrar-na-conta.md]
 ---
@@ -19,7 +19,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Fluxo principal
 1. O Pesquisador cria uma pesquisa nova, informando o título e, se quiser, a descrição (RN-18) e a mensagem final (RN-21).
 2. Escolhe o modelo de um método para uma seção.
-3. A plataforma adiciona a seção com os itens e o cálculo do método (RF-02 CA-1).
+3. A plataforma adiciona a seção com os itens e o cálculo do método (RF-02 CA-1) e, se os itens forem uma tradução sem validação, mostra o aviso (RN-08).
 4. O Pesquisador adapta os campos que o método permite, inclusive marcar itens como opcionais onde a ficha permitir (RN-04, RN-20).
 5. O Pesquisador repete os passos 2 a 4 para cada outra seção que quiser, mesmo de métodos diferentes (RN-03).
 6. A plataforma guarda a pesquisa como ainda não publicada.
@@ -40,6 +40,7 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-02 — Acesso só às próprias pesquisas (E2)
 - RN-03 — Seção calcula só pelo seu método (passo 5)
 - RN-04 — Adaptação limitada do modelo (passo 4 e E1)
+- RN-08 — Instrumento traduzido sem validação é sinalizado (passo 3)
 - RN-10 — Versão publicada não se edita nem se exclui (E5)
 - RN-11 — Editar uma pesquisa publicada gera nova versão (E5)
 - RN-18 — Pesquisa tem título e descrição (passo 1 e E6)

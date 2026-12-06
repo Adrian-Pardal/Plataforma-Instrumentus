@@ -2,7 +2,7 @@
 titulo: UC-08 — Encerrar pesquisa
 proposito: Descrever como o Pesquisador encerra a coleta de uma pesquisa
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-04-publicar-pesquisa.md]
 ---

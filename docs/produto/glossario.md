@@ -27,7 +27,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** UC-01, UC-02; RN-02, RN-09; resposta do dono em 2026-12-06
 
 ### Escala
-- **Definição:** o conjunto ordenado de opções em que o respondente indica a sua resposta a um item, cada opção com um valor numérico.
+- **Definição:** o conjunto ordenado de opções em que o respondente indica o seu valor em um item, cada opção com um valor numérico.
 - **Exemplo:** a escala de 5 pontos do TFA, de "discordo totalmente" a "concordo totalmente".
 - **Sinônimos proibidos:** nenhum conhecido
 - **Nome no código:** `Scale` (a confirmar)
@@ -48,7 +48,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 - **Origem:** tabela de [docs/metodos](../metodos/README.md), coluna "Versão do instrumento"; resposta do dono em 2026-11-24
 
 ### Item
-- **Definição:** cada afirmação ou pergunta de um instrumento que o respondente responde, com uma resposta dentro da escala.
+- **Definição:** cada afirmação ou pergunta de um instrumento que o respondente responde, com um valor dentro da escala.
 - **Exemplo:** cada um dos 8 itens do questionário do TFA.
 - **Sinônimos proibidos:** pergunta (exceto no nome do método "Perguntas abertas")
 - **Nome no código:** `Item` (a confirmar)
@@ -70,7 +70,7 @@ Nomes no código: a confirmar quando a stack for decidida.
 
 ### Link público
 - **Definição:** o endereço que o pesquisador compartilha e que o respondente abre para responder; só funciona com a pesquisa publicada.
-- **Exemplo:** o link enviado por WhatsApp aos participantes de uma avaliação.
+- **Exemplo:** o link enviado por WhatsApp aos respondentes de uma avaliação.
 - **Sinônimos proibidos:** URL da pesquisa, endereço de coleta
 - **Nome no código:** `PublicLink` (a confirmar)
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03

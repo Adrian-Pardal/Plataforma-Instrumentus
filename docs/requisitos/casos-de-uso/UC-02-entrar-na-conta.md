@@ -2,7 +2,7 @@
 titulo: UC-02 — Entrar na conta
 proposito: Descrever como o Pesquisador entra na plataforma e vê as suas pesquisas
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-01-cadastrar-se.md]
 ---
@@ -30,13 +30,14 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **E2 (passo 2).** 5 tentativas seguidas erradas com o mesmo e-mail → a entrada com esse e-mail fica bloqueada por 15 minutos, com mensagem neutra, tenha o e-mail conta ou não (RN-15, RN-14).
 - **E3 (passo 2).** A plataforma falha ao conferir os dados → o Pesquisador é informado e pode tentar de novo. *(proposta minha: confirme)*
 - **E4 (passo 2).** O e-mail da conta ainda não foi confirmado → o Pesquisador não entra (RN-09) e vê a mesma mensagem da E1, sem revelar que a conta existe (RN-14).
+- **E5 (qualquer momento).** O Pesquisador volta depois de 7 dias sem usar a plataforma → a sessão expirou e ele volta à tela de entrar (RF-01 CA-8, RN-16).
 
 ## Regras de negócio envolvidas
 - RN-02 — Acesso só às próprias pesquisas (passo 3)
 - RN-09 — Só entra na conta quem confirmou o e-mail (E4)
 - RN-14 — A plataforma não revela quem tem conta (E1, E2 e E4)
 - RN-15 — Bloqueio temporário após tentativas erradas (E2)
-- RN-16 — Sessão de 7 dias e saída da conta (S1)
+- RN-16 — Sessão de 7 dias e saída da conta (S1 e E5)
 
 ## Inclui / estende
 - Nenhum.

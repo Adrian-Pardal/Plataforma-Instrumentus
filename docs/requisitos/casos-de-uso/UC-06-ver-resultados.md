@@ -2,7 +2,7 @@
 titulo: UC-06 — Ver resultados
 proposito: Descrever como o Pesquisador vê o resultado calculado de cada seção da sua pesquisa
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-05-responder-pesquisa.md]
 ---

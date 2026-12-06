@@ -2,7 +2,7 @@
 titulo: Regras de negócio
 proposito: Catalogar cada regra RN-xx do produto uma só vez, com motivo, exemplos, onde é aplicada e que testes a cobrem
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /regras-negocio
 relacionados: [../specs/000-visao-mvp.md, ../produto/glossario.md, README.md]
 ---
@@ -266,9 +266,9 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-24 — Exportação em CSV com respostas brutas, por versão
-- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por envio, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão. Não inclui escores nem dado que identifique o respondente (RN-01). Valores de texto que começam com `=`, `+`, `-` ou `@` saem com um apóstrofo à frente, para não serem executados como fórmula na planilha; a documentação da exportação avisa que o texto muda em um caractere. Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
+- **Enunciado:** a exportação gera um arquivo CSV (UTF-8) da versão escolhida: uma linha por resposta, uma coluna por item, valores brutos (itens invertidos não são invertidos) e a versão. Não inclui escores nem dado que identifique o respondente (RN-01). Valores de texto que começam com `=`, `+`, `-` ou `@` saem com um apóstrofo à frente, para não serem executados como fórmula na planilha; a documentação da exportação avisa que o texto muda em um caractere. Versão sem respostas: a plataforma avisa "sem respostas" e não gera arquivo.
 - **Motivo:** abre em qualquer planilha, serve para análise externa e para conferir os cálculos.
-- **Valem:** CSV com os valores que o respondente marcou, uma linha por envio.
+- **Valem:** CSV com os valores que o respondente marcou, uma linha por resposta.
 - **Não valem:** arquivo com escores calculados; arquivo vazio de uma versão sem respostas; qualquer coluna que identifique o respondente; texto exportado que começa com `=` sem neutralização.
 - **Exceções:** nenhuma decidida.
 - **Origem:** resposta do dono em 2026-12-06 (formato e conteúdo da exportação; exportar versão sem respostas)

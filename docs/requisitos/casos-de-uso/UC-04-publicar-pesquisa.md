@@ -2,7 +2,7 @@
 titulo: UC-04 — Publicar pesquisa
 proposito: Descrever como o Pesquisador publica uma pesquisa e obtém o link público
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-03-montar-pesquisa.md]
 ---

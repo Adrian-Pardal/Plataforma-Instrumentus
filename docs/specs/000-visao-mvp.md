@@ -2,7 +2,7 @@
 titulo: Spec 000 — Visão do MVP
 proposito: Dizer o que entra no MVP da Instrumentus, o que fica de fora e em quais features ele se divide
 status: vigente
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /entrevista-spec
 relacionados: [../adr/0004-plataforma-multi-metodo-instrumentus.md, ../metodos/README.md, ../produto/visao.md, ../produto/roadmap.md, ../requisitos/regras-de-negocio.md, ../requisitos/casos-de-uso/README.md]
 ---
@@ -61,7 +61,7 @@ permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisado
 - **CA-2 (erro)** — Dado um campo que o método não permite alterar, Quando o pesquisador tenta alterá-lo, Então a alteração é recusada.
 - **CA-3 (erro)** — Dado uma pesquisa sem nenhuma seção, Quando tenta publicar, Então a publicação é recusada.
 - **CA-4 (erro)** — Dado uma versão já publicada, Quando o pesquisador tenta alterar, adicionar ou remover uma seção, ou excluí-la, Então a ação é recusada (RN-10).
-- **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
+- **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada, pausada ou encerrada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
 - **CA-6 (erro)** — Dado um título vazio ou uma 11ª seção, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-18, RN-19).
 - **CA-7 (sucesso)** — Dado uma versão em rascunho com várias seções, Quando o pesquisador as reordena, Então a nova ordem é guardada; numa versão já publicada a reordenação é recusada (RN-19, RN-10).
 
@@ -76,7 +76,7 @@ identificar, no celular ou no computador.
 - **CA-4 (sucesso)** — Dado uma nova versão, Quando o pesquisador a publica, Então a versão anterior é encerrada e o mesmo link passa a mostrar a nova (RN-11).
 - **CA-5 (sucesso)** — Dado uma versão pausada, Quando alguém abre o link, Então vê o aviso de indisponível e não responde; ao retomar, o mesmo link volta a aceitar respostas (RN-17).
 - **CA-6 (erro)** — Dado um item obrigatório em branco, Quando o respondente envia, Então o envio é recusado e a tela indica os itens a corrigir (RN-20).
-- **CA-7 (sucesso)** — Dado um envio concluído, Quando o respondente o conclui, Então vê a mensagem final do pesquisador ou o agradecimento padrão (RN-21).
+- **CA-7 (sucesso)** — Dado uma resposta recém-enviada, Quando a plataforma a guarda, Então o respondente vê a mensagem final do pesquisador ou o agradecimento padrão (RN-21).
 - **CA-8 (erro)** — Dado uma versão que não está publicada, Quando o pesquisador pede para pausar, ou que não está pausada, Quando pede para retomar, Então o pedido é recusado com aviso e nada muda (RN-17).
 
 ### RF-04 — Resultados e encerramento
@@ -113,14 +113,14 @@ O pesquisador baixa as respostas de uma versão da pesquisa em CSV.
 - **CA-2 (abuso)** — Dado a pesquisa de outro pesquisador, Quando alguém tenta exportá-la, Então o acesso é negado.
 - **CA-3 (abuso)** — Dado qualquer exportação, Então o arquivo não contém dado que identifique o respondente.
 - **CA-4 (erro)** — Dado uma versão sem respostas, Quando o pesquisador exporta, Então vê o aviso "sem respostas" e nenhum arquivo é gerado (RN-24).
-- **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por envio, os valores brutos de cada item e nenhum escore (RN-24).
+- **CA-5 (sucesso)** — Dado uma versão com respostas, Quando o pesquisador exporta, Então o CSV tem uma linha por resposta, os valores brutos de cada item e nenhum escore (RN-24).
 - **CA-6 (abuso)** — Dado um valor de texto que começa com `=`, `+`, `-` ou `@`, Quando o pesquisador exporta, Então o CSV o traz com um apóstrofo à frente (RN-24).
 - **CA-7 (sucesso)** — Dado uma versão com a coleta em andamento ou já encerrada, Quando o pesquisador exporta, Então recebe as respostas já coletadas (RN-22).
 
 ## Regras de negócio
-Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Cada critério de aceite acima aponta
-a regra que o motiva (RN-xx); a lista completa, com enunciado e exemplos, fica só no catálogo. Regras de um método
-ficam na ficha dele; o TFA, por construto e sem escore único, está na [ficha do TFA](../metodos/tfa.md).
+Catálogo único: [regras-de-negocio.md](../requisitos/regras-de-negocio.md). Os critérios de aceite que nascem de
+uma regra a citam (RN-xx); a ligação de todos eles com as regras e os casos de uso está na
+[matriz de rastreabilidade](../requisitos/rastreabilidade.md). Regras de um método ficam na ficha dele; o TFA, por construto e sem escore único, está na [ficha do TFA](../metodos/tfa.md).
 
 ## Requisitos não funcionais
 - A página de resposta funciona em celular e computador. O pesquisador usa só computador nesta versão.

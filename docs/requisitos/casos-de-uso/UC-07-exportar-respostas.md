@@ -2,7 +2,7 @@
 titulo: UC-07 — Exportar respostas
 proposito: Descrever como o Pesquisador baixa as respostas de uma pesquisa em planilha, sem dado que identifique o respondente
 status: rascunho
-atualizado: 2026-11-24
+atualizado: 2026-12-06
 mantido-por: /casos-de-uso
 relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../produto/glossario.md, UC-06-ver-resultados.md]
 ---
