@@ -26,8 +26,8 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **3a.** Uma nova versão é publicada (UC-04, 3a) → a plataforma encerra a versão anterior sem o Pesquisador pedir (RN-11).
 
 ## Exceções
-- **E1 (passo 2).** A pesquisa não está publicada → **pergunta em aberto**.
-- **E2 (passo 2).** A pesquisa já está encerrada → **pergunta em aberto**.
+- **E1 (passo 2).** A versão não está publicada (é rascunho) → o encerramento é recusado com o aviso "ainda não foi publicada"; nada muda.
+- **E2 (passo 2).** A versão já está encerrada → o encerramento é recusado com o aviso "já está encerrada"; nada muda.
 - **E3 (passo 2).** A pesquisa é de outro Pesquisador → acesso negado (RN-02).
 - **E4 (passo 3).** A plataforma falha ao encerrar → a pesquisa continua publicada, o Pesquisador é informado e pode tentar de novo. *(proposta minha)*
 
@@ -42,4 +42,4 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 ## Perguntas em aberto
 - [ ] Depois de encerrada, o Pesquisador continua vendo resultados (UC-06) e exportando respostas (UC-07)?
 - [x] O encerramento não se desfaz; para voltar a coletar, cria-se nova versão (UC-09, RN-11).
-- [ ] **E1 e E2:** encerrar uma pesquisa não publicada ou já encerrada é recusado ou não faz nada?
+- [x] **E1 e E2:** recusa com aviso, nada muda (decidido em 2026-12-06).
