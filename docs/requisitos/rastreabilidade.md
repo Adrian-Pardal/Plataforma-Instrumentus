@@ -29,6 +29,7 @@ ficam fora desta matriz: ver [testes-dos-hooks](../help/ferramentas/testes-dos-h
 | RF-01/CA-6 | RN-15 | UC-02 | — | — | — | Sem teste |
 | RF-01/CA-7 | RN-16 | UC-02 | — | — | — | Sem teste |
 | RF-01/CA-8 | RN-16 | UC-02 | — | — | — | Sem teste |
+| RF-01/CA-9 | RN-09, RN-14 | UC-01 | — | — | — | Sem teste |
 | RF-02/CA-1 | RN-03, RN-04 | UC-03 | — | — | — | Sem teste |
 | RF-02/CA-2 | RN-04 | UC-03 | — | — | — | Sem teste |
 | RF-02/CA-3 | RN-07 | UC-04 | — | — | — | Sem teste |
@@ -37,6 +38,9 @@ ficam fora desta matriz: ver [testes-dos-hooks](../help/ferramentas/testes-dos-h
 | RF-02/CA-6 | RN-18, RN-19 | UC-03 | — | — | — | Sem teste |
 | RF-02/CA-7 | RN-19, RN-10 | UC-03 | — | — | — | Sem teste |
 | RF-02/CA-8 | RN-10 | UC-11 | — | — | — | Sem teste |
+| RF-02/CA-9 | RN-25 | UC-03 | — | — | — | Sem teste |
+| RF-02/CA-10 | RN-21 | UC-03 | — | — | — | Sem teste |
+| RF-02/CA-11 | RN-25 | UC-05 | — | — | — | Sem teste |
 | RF-03/CA-1 | RN-01 | UC-05 | — | — | — | Sem teste |
 | RF-03/CA-2 | RN-06 | UC-05 | — | — | — | Sem teste |
 | RF-03/CA-3 | RN-05 | UC-05 | — | — | — | Sem teste |
@@ -64,23 +68,22 @@ ficam fora desta matriz: ver [testes-dos-hooks](../help/ferramentas/testes-dos-h
 | RF-07/CA-7 | RN-22 | UC-07 | — | — | — | Sem teste |
 
 ## Requisitos sem teste
-Os 41 critérios da tabela acima: nenhum tem CT nem teste previsto. Os CT nascem depois do plano de cada feature
+Os 45 critérios da tabela acima: nenhum tem CT nem teste previsto. Os CT nascem depois do plano de cada feature
 (`/casos-de-teste`).
 
 ## Testes sem requisito
 Nenhum (não há teste de produto).
 
 ## Regras sem implementação
-Todas as 24 (RN-01 a RN-24): o campo "Aplicada em" de cada uma está "a preencher na implementação".
+Todas as 25 (RN-01 a RN-25): o campo "Aplicada em" de cada uma está "a preencher na implementação".
 
 ## Lacunas de cobertura
 Regras ou comportamentos sem critério de aceite na spec 000 (a spec é do dono; esta matriz só aponta):
 - **RF-06/CA-1:** critério de método (fichas), sem UC nem RN ligados; registrado com "—".
-- **RN-09:** link de 24 horas, invalidação pelo novo link e limite de reenvio (1 por minuto e 5 por hora).
+- **RN-09:** link de 24 horas e invalidação pelo novo link.
 - **RN-13:** recusa de senha comum (o RF-01 CA-5 cobre só a senha com menos de 10 caracteres).
 - **RN-18:** título com mais de 120 caracteres e descrição com mais de 1.000 (o RF-02 CA-6 cobre só título vazio).
 - **RN-20:** item opcional onde o método permite (o RF-03 CA-6 cobre só o obrigatório em branco).
-- **RN-21:** limite de 500 caracteres e recusa de links na mensagem final (o RF-03 CA-7 cobre só mostrá-la).
 
-Fechadas em 2026-12-06, com os CA RF-01/CA-7 e CA-8 (RN-16), RF-02/CA-7 (RN-19), RF-02/CA-8 (UC-11), RF-03/CA-8 (UC-10), RF-04/CA-6 e CA-7
+Fechadas em 2026-12-06, com os CA RF-01/CA-7 e CA-8 (RN-16), RF-01/CA-9 (limite de reenvio), RF-02/CA-7 (RN-19), RF-02/CA-8 (UC-11), RF-02/CA-9 a CA-11 (RN-21, RN-25), RF-03/CA-8 (UC-10), RF-04/CA-6 e CA-7
 (encerrar) e RF-07/CA-7 (RN-22).

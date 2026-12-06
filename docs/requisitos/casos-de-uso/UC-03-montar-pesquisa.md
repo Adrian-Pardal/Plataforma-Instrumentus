@@ -34,7 +34,8 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - **E3 (passo 4).** O valor de um campo adaptável é vazio ou passa do limite do campo → o valor é recusado com o motivo e a seção segue como estava (RN-04).
 - **E4 (passo 6).** A plataforma falha ao guardar → nenhuma seção parcial é guardada, o Pesquisador é informado e pode tentar de novo. *(proposta minha)*
 - **E5 (qualquer passo).** A versão já está publicada → a alteração é recusada; o Pesquisador pode criar uma nova versão (RN-10, RN-11).
-- **E6 (passo 2).** A pesquisa já tem 10 seções → a 11ª é recusada (RN-19). O título vazio ou com mais de 120 caracteres também é recusado (passo 1, RN-18).
+- **E6 (passo 2).** A pesquisa já tem 10 seções → a 11ª é recusada (RN-19). O título vazio ou com mais de 120 caracteres também é recusado (passo 1, RN-18). A mensagem final com mais de 500 caracteres também é recusada (RN-21).
+- **E7 (passos 1 e 4).** O texto de título, descrição, campo adaptável ou mensagem final tem link → a alteração é recusada com o motivo (RN-25).
 
 ## Regras de negócio envolvidas
 - RN-02 — Acesso só às próprias pesquisas (E2)
@@ -46,7 +47,8 @@ relacionados: [../../specs/000-visao-mvp.md, ../regras-de-negocio.md, ../../prod
 - RN-18 — Pesquisa tem título e descrição (passo 1 e E6)
 - RN-19 — Até 10 seções por versão (5a e E6)
 - RN-20 — Itens obrigatórios, exceto onde o método permitir (passo 4)
-- RN-21 — Mensagem final da pesquisa (passo 1)
+- RN-21 — Mensagem final da pesquisa (passo 1 e E6)
+- RN-25 — Texto do Pesquisador é texto simples (E7)
 
 ## Inclui / estende
 - Nenhum.

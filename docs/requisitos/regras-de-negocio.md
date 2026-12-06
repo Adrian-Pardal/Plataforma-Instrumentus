@@ -15,7 +15,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 ### RN-01 — Resposta anônima
 - **Enunciado:** a resposta de um respondente não guarda nenhum dado que o identifique, e nenhuma exportação o revela. Dado que identifica é qualquer um que permita descobrir quem respondeu, como nome, e-mail ou endereço de rede (IP).
 - **Motivo:** a plataforma promete respostas anônimas (CLAUDE.md §1); sem isso o respondente pode não responder com sinceridade.
-- **Valem:** uma resposta guardada só com os valores dos itens e a seção a que pertencem; o marcador do navegador (RN-05) não é guardado junto dela.
+- **Valem:** uma resposta guardada só com os valores dos itens e a seção a que pertencem; o marcador do navegador (RN-05) não é guardado junto dela; a resposta guarda só o dia do envio, sem hora nem número sequencial.
 - **Não valem:** uma resposta guardada junto com o nome, o e-mail ou o IP do respondente.
 - **Exceções:** nenhuma decidida. Métodos que ligam respostas da mesma pessoa (pré e pós, Delphi) estão fora do MVP; a decisão está em [anonimato-e-ligacao-de-respostas.md](anonimato-e-ligacao-de-respostas.md).
 - **Origem:** [spec 000](../specs/000-visao-mvp.md), RF-03 CA-1 e RF-07 CA-3; CLAUDE.md §1; resposta do dono em 2026-11-24
@@ -57,7 +57,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-05 — Limite leve de respostas por navegador
-- **Enunciado:** um navegador que já enviou resposta a uma pesquisa não gera nova resposta contada nessa pesquisa; o respondente é avisado. O navegador é reconhecido só por um marcador aleatório guardado nele mesmo, sem IP nem dado pessoal (RN-01). A plataforma guarda o marcador numa lista à parte, por versão, só para conferir "já respondeu"; ele não fica ligado ao conteúdo da resposta e nunca é exportado.
+- **Enunciado:** um navegador que já enviou resposta a uma pesquisa não gera nova resposta contada nessa pesquisa; o respondente é avisado. O navegador é reconhecido só por um marcador aleatório guardado nele mesmo, sem IP nem dado pessoal (RN-01). A plataforma guarda o marcador numa lista à parte, por pesquisa (vale para qualquer versão dela), só para conferir "já respondeu"; ele não fica ligado ao conteúdo da resposta e nunca é exportado. A lista de marcadores e a de respostas guardam só o dia do envio, sem hora, minuto nem número sequencial, para que não se cruzem (RN-01).
 - **Motivo:** reduzir o envio repetido, por erro ou de propósito, sem identificar ninguém.
 - **Valem:** o mesmo navegador abre o link de novo e vê o aviso, sem nova resposta contada.
 - **Não valem:** o mesmo navegador envia a mesma pesquisa duas vezes e as duas contam; reconhecer o navegador pelo IP.
@@ -105,7 +105,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Motivo:** garantir que o e-mail pertence a quem se cadastrou, já que ele identifica o dono das pesquisas (RN-02).
 - **Valem:** o pesquisador abre o link em até 24 horas e depois entra com e-mail e senha; pede novo link e recebe outro, e o antigo deixa de valer.
 - **Não valem:** entrar com um cadastro cujo e-mail ainda não foi confirmado; entrar direto ao abrir o link de confirmação; usar um link com mais de 24 horas ou já substituído; mais de 5 pedidos de novo link ou cadastros repetidos em uma hora.
-- **Exceções:** nenhuma decidida.
+- **Exceções:** nenhuma decidida. Limitação conhecida: o limite é por e-mail digitado; quem varre muitos e-mails ou pede novos links para a vítima pode abusar do envio (ver pergunta em aberto).
 - **Origem:** resposta do dono em 2026-11-24 (cadastro)
 - **Aplicada em:** a preencher na implementação
 - **Testes:** a preencher
@@ -200,7 +200,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-18 — Pesquisa tem título e descrição
-- **Enunciado:** toda versão tem título obrigatório (até 120 caracteres) e descrição opcional (até 1.000 caracteres), mostrados ao Respondente.
+- **Enunciado:** toda versão tem título obrigatório (até 120 caracteres) e descrição opcional (até 1.000 caracteres), mostrados ao Respondente como texto simples (RN-25).
 - **Motivo:** o Pesquisador identifica a pesquisa na lista e o Respondente sabe do que se trata.
 - **Valem:** título de 1 a 120 caracteres; descrição vazia ou de até 1.000 caracteres.
 - **Não valem:** título vazio ou com mais de 120 caracteres; descrição com mais de 1.000.
@@ -233,7 +233,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Status:** Vigente
 
 ### RN-21 — Mensagem final da pesquisa
-- **Enunciado:** a pesquisa tem uma mensagem final opcional (texto simples, até 500 caracteres, sem links), mostrada ao Respondente depois do envio. Se estiver vazia, a plataforma mostra "Obrigado, sua resposta foi enviada".
+- **Enunciado:** a pesquisa tem uma mensagem final opcional (texto simples, até 500 caracteres, sem links, RN-25), mostrada ao Respondente depois do envio. Se estiver vazia, a plataforma mostra "Obrigado, sua resposta foi enviada".
 - **Motivo:** o Pesquisador fala com o Respondente sem abrir caminho para links maliciosos numa tela de confiança.
 - **Valem:** texto de até 500 caracteres; mensagem vazia (usa o agradecimento padrão).
 - **Não valem:** mais de 500 caracteres; link na mensagem.
@@ -276,6 +276,17 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - **Testes:** a preencher
 - **Status:** Vigente
 
+### RN-25 — Texto do Pesquisador é texto simples
+- **Enunciado:** todo texto que o Pesquisador escreve e que o Respondente vê (título, descrição, campos adaptáveis e mensagem final) é texto simples, sem links, e é mostrado sempre como texto, nunca como HTML ou código.
+- **Motivo:** impedir link malicioso e código que rode no navegador de quem responde, numa tela de confiança.
+- **Valem:** um título com `<b>` que aparece literalmente na tela; texto sem links.
+- **Não valem:** link em qualquer desses campos; marcação interpretada pelo navegador.
+- **Exceções:** nenhuma decidida.
+- **Origem:** revisão de 2026-12-06 e resposta do dono na mesma data
+- **Aplicada em:** a preencher na implementação
+- **Testes:** a preencher
+- **Status:** Vigente
+
 ## Perguntas em aberto
 - [x] **RN-01:** decidido em 2026-11-24: o IP também é dado que identifica (ver RN-01).
 - [x] **RN-05:** decidido em 2026-11-24: só um marcador no próprio navegador, sem IP (ver RN-05).
@@ -297,5 +308,7 @@ Spec, caso de uso e teste citam "RN-xx" em vez de repetir o texto.
 - [x] **RN-24:** decidido em 2026-12-06: tabulação e retorno de carro entram na lista de neutralização; conferir a lista na OWASP ao implementar (ver RN-24).
 - [x] **RN-09:** decidido em 2026-12-06: o cadastro repetido divide o limite do pedido de novo link (ver RN-09).
 - [x] **RN-05:** decidido em 2026-12-06: o marcador fica numa lista à parte, nunca ligado à resposta nem exportado (ver RN-05).
-- [ ] **RN-15:** vale limitar também por origem da tentativa, para impedir que alguém bloqueie a conta de outra pessoa de propósito? Decidir com a stack, sem guardar IP (RN-05).
+- [x] **RN-05:** decidido em 2026-12-06: o limite vale por pesquisa, em qualquer versão; as listas guardam só o dia (ver RN-05).
+- [x] **RN-25:** decidido em 2026-12-06: todo texto do Pesquisador é simples, sem links e mostrado escapado (ver RN-25).
+- [ ] **RN-15:** vale limitar também por origem da tentativa e do envio de e-mail (RN-09, RN-15), para impedir abuso e o bloqueio da conta de outra pessoa, sem guardar IP (RN-05)? Decidir com a stack, em ADR.
 - [x] **Termos:** decidido em 2026-12-06: "resposta" é o conjunto enviado e "valor" é o que se marca num item (ver [glossário](../produto/glossario.md)).

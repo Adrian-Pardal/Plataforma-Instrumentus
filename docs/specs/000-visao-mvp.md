@@ -9,7 +9,7 @@ relacionados: [../adr/0004-plataforma-multi-metodo-instrumentus.md, ../metodos/R
 
 # Spec: Visão do MVP
 
-- **Status:** Aprovada (pelo dono, em 2026-11-24)
+- **Status:** Aprovada (pelo dono, em 2026-11-24; mudanças de 2026-12-06 aprovadas pelo dono em 2026-12-06)
 - **Data:** 2026-11-24
 - **Plano:** não se aplica (esta spec orienta as specs das features; não vira código sozinha)
 
@@ -51,6 +51,7 @@ O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha
 - **CA-6 (abuso)** — Dado 5 tentativas erradas seguidas com o mesmo e-mail, Quando tenta entrar de novo, Então a entrada fica bloqueada por 15 minutos, tenha o e-mail conta ou não (RN-15).
 - **CA-7 (sucesso)** — Dado um pesquisador dentro da plataforma, Quando pede para sair, Então a sessão termina e ele precisa entrar de novo (RN-16).
 - **CA-8 (erro)** — Dado um pesquisador sem usar a plataforma por mais de 7 dias, Quando volta, Então precisa entrar de novo (RN-16).
+- **CA-9 (abuso)** — Dado mais de 1 pedido de novo link ou cadastro repetido por minuto, ou mais de 5 por hora, com o mesmo e-mail, Quando a pessoa insiste, Então a tela responde de forma neutra e nenhum e-mail é enviado (RN-09, RN-14).
 
 ### RF-02 — Montar pesquisa por modelos
 O pesquisador cria uma pesquisa com seções; cada seção parte de um modelo padrão do método e aceita só as adaptações
@@ -65,6 +66,9 @@ permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisado
 - **CA-6 (erro)** — Dado um título vazio ou uma 11ª seção, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-18, RN-19).
 - **CA-7 (sucesso)** — Dado uma versão em rascunho com várias seções, Quando o pesquisador as reordena, Então a nova ordem é guardada; numa versão já publicada a reordenação é recusada (RN-19, RN-10).
 - **CA-8 (sucesso)** — Dado uma versão em rascunho, Quando o pesquisador a exclui e confirma, Então ela é excluída; se era a única versão de uma pesquisa nunca publicada, a pesquisa inteira é excluída; as versões publicadas, pausadas ou encerradas e as suas respostas ficam intactas (RN-10).
+- **CA-9 (erro)** — Dado um link em título, descrição, campo adaptável ou mensagem final, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-25).
+- **CA-10 (erro)** — Dado uma mensagem final com mais de 500 caracteres, Quando o pesquisador tenta salvar, Então a ação é recusada (RN-21).
+- **CA-11 (abuso)** — Dado um texto do pesquisador com marcação HTML ou código, Quando o respondente abre a pesquisa, Então o texto aparece como foi escrito e nada é executado (RN-25).
 
 ### RF-03 — Publicar e coletar respostas anônimas
 O pesquisador publica a pesquisa e compartilha o link, e pode pausar e retomar a coleta; o respondente responde sem se
@@ -73,7 +77,7 @@ identificar, no celular ou no computador.
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado uma pesquisa publicada, Quando o respondente envia, Então a resposta é guardada sem dado que o identifique.
 - **CA-2 (erro)** — Dado uma pesquisa não publicada, pausada ou encerrada, Quando alguém abre o link, Então não consegue responder.
-- **CA-3 (abuso)** — Dado um navegador que já respondeu, Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
+- **CA-3 (abuso)** — Dado um navegador que já respondeu a pesquisa (em qualquer versão), Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
 - **CA-4 (sucesso)** — Dado uma nova versão, Quando o pesquisador a publica, Então a versão anterior é encerrada e o mesmo link passa a mostrar a nova (RN-11).
 - **CA-5 (sucesso)** — Dado uma versão pausada, Quando alguém abre o link, Então vê o aviso de indisponível e não responde; ao retomar, o mesmo link volta a aceitar respostas (RN-17).
 - **CA-6 (erro)** — Dado um item obrigatório em branco, Quando o respondente envia, Então o envio é recusado e a tela indica os itens a corrigir (RN-20).

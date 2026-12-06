@@ -22,16 +22,16 @@ para a `develop`; os 18 commits desde o PR #30 (`de53a99`) estão enviados. A á
 - Spec 000 aponta para o catálogo em vez de listar as RN (`3730790`).
 - Glossário: conta, resposta e valor; "participante" proibido no produto (`1f6b0fb`).
 - Últimas perguntas de regras: limites e neutralização de CSV (`600c854`).
-- Matriz de rastreabilidade: 41 critérios de aceite, todos "Sem teste" por não haver código nem plano (`d59f71a`).
+- Matriz de rastreabilidade: 45 critérios de aceite, todos "Sem teste" por não haver código nem plano (`d59f71a`).
 - 7 critérios novos na spec 000 (sair da conta e sessão, reordenar, pausar inválido, encerrar, exportar a qualquer momento) (`182184e`); depois, o RF-02 CA-8 (excluir rascunho).
 - Revisão (`/revisar`): termos, datas e referências corrigidos (`ed5d4b7`); e-mails, limite de reenvio, CSV com tabulação e retorno de carro, marcador do navegador numa lista à parte e UC-11 (excluir rascunho) decididos (`c3b0d4d`).
-- Segunda revisão: 11 achados 🟡; corrigidos os de texto; decisões de produto pendentes (RN-05 por pesquisa ou por versão, datas nas listas de marcador e resposta, UC e CA do limite de reenvio, texto escapado, aprovação da spec).
+- Segunda revisão: 11 achados 🟡; todos tratados: texto corrigido e decisões do dono (limite da RN-05 por pesquisa, listas só com o dia, UC-01 E7 e RF-01 CA-9 do limite de reenvio, RN-25 de texto simples com RF-02 CA-9 a CA-11, spec com as mudanças aprovadas).
 
 ## Em andamento
 Nada pela metade. As edições de docs estão todas commitadas.
 
 ## Próximo passo
-Decidir os achados 🟡 de produto da segunda revisão, rodar `/revisar` de novo e, só então, com CI verde e a ordem
+Rodar `/revisar` de novo e, se não houver 🔴/🟡, com CI verde e a ordem
 do dono no chat, fazer o merge (CLAUDE.md §6). Depois, escrever `requisitos-nao-funcionais.md` (depende de metas
 que precisam da stack: vale decidir a stack antes, em ADR). Os CT (`/casos-de-teste`) nascem só depois do plano de cada feature.
 
