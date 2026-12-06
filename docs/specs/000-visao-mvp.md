@@ -50,12 +50,14 @@ O pesquisador se cadastra, confirma o e-mail por link e entra com e-mail e senha
 
 ### RF-02 — Montar pesquisa por modelos
 O pesquisador cria uma pesquisa com seções; cada seção parte de um modelo padrão do método e aceita só as adaptações
-permitidas.
+permitidas. Depois de publicada, uma versão não muda; para mudar, o pesquisador cria uma nova versão.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado um modelo de método, Quando o pesquisador o adiciona como seção, Então os itens e o cálculo são os do método.
 - **CA-2 (erro)** — Dado um campo que o método não permite alterar, Quando o pesquisador tenta alterá-lo, Então a alteração é recusada.
 - **CA-3 (erro)** — Dado uma pesquisa sem nenhuma seção, Quando tenta publicar, Então a publicação é recusada.
+- **CA-4 (erro)** — Dado uma versão já publicada, Quando o pesquisador tenta alterar, adicionar ou remover uma seção, ou excluí-la, Então a ação é recusada (RN-10).
+- **CA-5 (sucesso)** — Dado uma pesquisa com versão publicada, Quando o pesquisador cria uma nova versão, Então ela começa como cópia editável da anterior, e a versão anterior e as suas respostas ficam intactas (RN-11).
 
 ### RF-03 — Publicar e coletar respostas anônimas
 O pesquisador publica a pesquisa e compartilha o link; o respondente responde sem se identificar, no celular ou no
@@ -65,13 +67,15 @@ computador.
 - **CA-1 (sucesso)** — Dado uma pesquisa publicada, Quando o respondente envia, Então a resposta é guardada sem dado que o identifique.
 - **CA-2 (erro)** — Dado uma pesquisa não publicada ou encerrada, Quando alguém abre o link, Então não consegue responder.
 - **CA-3 (abuso)** — Dado um navegador que já respondeu, Quando tenta responder de novo, Então o sistema avisa e não conta nova resposta. A proteção é leve: outro navegador a contorna, e a spec da feature deve dizer isso.
+- **CA-4 (sucesso)** — Dado uma nova versão, Quando o pesquisador a publica, Então a versão anterior é encerrada e o mesmo link passa a mostrar a nova (RN-11).
 
 ### RF-04 — Resultados e encerramento
-O pesquisador vê, por seção, o resultado calculado conforme o método, e encerra a pesquisa.
+O pesquisador vê, por versão e por seção, o resultado calculado conforme o método, e encerra a pesquisa.
 
 **Critérios de aceite**
 - **CA-1 (sucesso)** — Dado respostas de teste da ficha do método, Quando o pesquisador abre os resultados, Então os valores batem com o teste de referência da ficha.
 - **CA-2 (erro)** — Dado uma pesquisa sem respostas, Quando abre os resultados, Então vê o aviso "sem respostas" e nenhum cálculo quebra.
+- **CA-3 (sucesso)** — Dado uma pesquisa com duas versões que têm respostas, Quando o pesquisador abre os resultados de uma versão, Então vê só as respostas dela (RN-12).
 
 ### RF-05 — Várias seções por pesquisa
 Uma pesquisa pode combinar métodos diferentes; cada seção calcula pelo seu método, sem misturar escores entre seções.
